@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GymControl Pro | نظام إدارة الصالات الرياضية</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Supabase JS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .sidebar-link.active {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18) 0%, rgba(16, 185, 129, 0) 100%);
+      border-right: 3px solid #10b981;
+      color: #10b981;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- ========================================== -->
+  <!-- 1. شاشة تسجيل الدخول (AUTH SCREEN)         -->
+  <!-- ========================================== -->
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="w-full max-w-md glass-card rounded-2xl p-8 shadow-2xl relative z-10">
+      <div class="flex flex-col items-center text-center mb-8">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/20 mb-4">
+          <i data-lucide="dumbbell" class="w-8 h-8 text-white"></i>
+        </div>
+        <h1 class="text-2xl font-extrabold tracking-tight text-white">GymControl <span class="text-emerald-400">Pro</span></h1>
+        <p class="text-slate-400 text-sm mt-1">بوابة الإدارة الذكية للصالات الرياضية</p>
+      </div>
+
+      <div class="grid grid-cols-2 bg-slate-900/90 p-1 rounded-xl mb-6 border border-slate-800">
+        <button id="tab-login" onclick="switchAuthTab('login')" class="py-2 text-sm font-bold rounded-lg bg-emerald-600 text-white transition">تسجيل الدخول</button>
+        <button id="tab-signup" onclick="switchAuthTab('signup')" class="py-2 text-sm font-bold rounded-lg text-slate-400 hover:text-white transition">تسجيل صالة جديدة</button>
+      </div>
+
+      <div id="auth-alert" class="hidden mb-4 p-3 rounded-xl text-sm font-semibold"></div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div id="gym-name-field" class="hidden">
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">اسم الصالة الرياضية (Gym Name)</label>
+          <div class="relative">
+            <i data-lucide="building-2" class="w-4 h-4 text-slate-500 absolute right-3.5 top-3.5"></i>
+            <input type="text" id="gym-name" placeholder="مثال: باور فيت جيم" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl py-2.5 pr-10 pl-4 text-sm text-white focus:outline-none focus:border-emerald-500 transition">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">البريد الإلكتروني</label>
+          <div class="relative">
+            <i data-lucide="mail" class="w-4 h-4 text-slate-500 absolute right-3.5 top-3.5"></i>
+            <input type="email" id="email" required placeholder="admin@gymcontrol.live" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl py-2.5 pr-10 pl-4 text-sm text-white focus:outline-none focus:border-emerald-500 transition">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">كلمة المرور</label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 text-slate-500 absolute right-3.5 top-3.5"></i>
+            <input type="password" id="password" required placeholder="••••••••" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl py-2.5 pr-10 pl-4 text-sm text-white focus:outline-none focus:border-emerald-500 transition">
+          </div>
+        </div>
+
+        <button type="submit" id="auth-submit-btn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2">
+          <span>دخول إلى لوحة التحكم</span>
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-slate-800/80 text-center">
+        <button onclick="enterDemoMode()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 text-xs font-bold border border-slate-700 transition flex items-center justify-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+          <span>معاينة لوحة التحكم فوراً (وضع تجريبي)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 2. لوحة التحكم الرئيسية (MAIN DASHBOARD)   -->
+  <!-- ========================================== -->
+  <div id="dashboard-screen" class="hidden min-h-screen flex">
+
+    <aside id="sidebar" class="w-64 bg-slate-950 border-l border-slate-800/80 flex flex-col justify-between fixed md:static inset-y-0 right-0 z-40 transform translate-x-full md:translate-x-0 transition-transform duration-200">
+      <div>
+        <div class="h-16 flex items-center justify-between px-6 border-b border-slate-800/80">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center">
+              <i data-lucide="dumbbell" class="w-5 h-5 text-white"></i>
+            </div>
+            <span class="font-extrabold text-lg text-white">GymControl</span>
+          </div>
+          <button onclick="toggleSidebar()" class="md:hidden text-slate-400 hover:text-white">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="p-4">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] text-slate-400">الفرع النشط</p>
+              <p id="active-gym-name" class="text-sm font-bold text-white truncate">الفرع الرئيسي</p>
+            </div>
+            <span id="connection-badge" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">مباشر</span>
+          </div>
+        </div>
+
+        <nav class="px-3 space-y-1 mt-2">
+          <a href="#" onclick="setActiveNav(this, 'overview')" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span>نظرة عامة</span>
+          </a>
+          <a href="#" onclick="setActiveNav(this, 'checkin')" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+            <span>بوابة الدخول (QR Check-in)</span>
+          </a>
+          <a href="#" onclick="setActiveNav(this, 'members')" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span>الأعضاء والاشتراكات</span>
+          </a>
+          <a href="#" onclick="setActiveNav(this, 'plans')" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition">
+            <i data-lucide="credit-card" class="w-4 h-4"></i>
+            <span>الباقات والأسعار</span>
+          </a>
+          <a href="#" onclick="setActiveNav(this, 'pos')" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span>نقطة البيع (POS)</span>
+          </a>
+          <a href="#" onclick="setActiveNav(this, 'trainers')" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition">
+            <i data-lucide="award" class="w-4 h-4"></i>
+            <span>المدربين والحصص</span>
+          </a>
+          <a href="#" onclick="setActiveNav(this, 'finance')" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            <span>التقارير المالية</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-slate-800/80">
+        <button onclick="handleLogout()" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-sm font-bold transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>تسجيل الخروج</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col min-w-0">
+
+      <header class="h-16 bg-slate-950/60 backdrop-blur-md border-b border-slate-800/80 px-6 flex items-center justify-between sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleSidebar()" class="md:hidden p-2 rounded-lg bg-slate-900 text-slate-300">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <h2 id="page-title" class="text-lg font-bold text-white">لوحة التحكم الرئيسية</h2>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5">
+            <i data-lucide="search" class="w-4 h-4 text-slate-500 ml-2"></i>
+            <input type="text" placeholder="بحث برقم العضو أو الهاتف..." class="bg-transparent text-xs text-white focus:outline-none w-48">
+          </div>
+          <button onclick="alert('سيتم فتح نافذة إضافة مشترك جديد في السباق الثاني!')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl flex items-center gap-1.5 shadow-lg shadow-emerald-600/20 transition">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>مشترك جديد</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="p-6 space-y-6 max-w-7xl w-full mx-auto">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold text-slate-400">الأعضاء النشطون</span>
+              <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <h3 id="stat-active-members" class="text-2xl font-extrabold text-white">0</h3>
+              <span class="text-xs font-bold text-emerald-400">مباشر</span>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold text-slate-400">حضور اليوم (Check-ins)</span>
+              <div class="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center">
+                <i data-lucide="scan-line" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <h3 id="stat-today-checkins" class="text-2xl font-extrabold text-white">0</h3>
+              <span class="text-xs text-slate-400">تحديث مباشر</span>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold text-slate-400">إيرادات الشهر</span>
+              <div class="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center">
+                <i data-lucide="wallet" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <h3 id="stat-monthly-revenue" class="text-2xl font-extrabold text-white">0 ج.م</h3>
+              <span class="text-xs font-bold text-emerald-400">اشتراكات + POS</span>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold text-slate-400">تنتهي خلال 3 أيام</span>
+              <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
+                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <h3 id="stat-expiring-soon" class="text-2xl font-extrabold text-amber-400">0</h3>
+              <span class="text-xs text-slate-400">تحتاج تجديد</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <i data-lucide="qr-code" class="w-5 h-5 text-emerald-400"></i>
+                <h3 class="font-bold text-white">تسجيل دخول سريع (الاستقبال)</h3>
+              </div>
+              <p class="text-xs text-slate-400 mb-4">امسح كود العضو بالباركود سكانر أو اكتب رقم العضوية للتحقق الفوري.</p>
+
+              <form onsubmit="simulateCheckIn(event)" class="space-y-3">
+                <input type="text" id="quick-checkin-code" placeholder="أدخل كود العضو (مثال: GYM-101)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white font-mono focus:outline-none focus:border-emerald-500">
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-sm transition">
+                  تحقق وتسجيل دخول
+                </button>
+              </form>
+            </div>
+
+            <div id="checkin-result" class="mt-4 p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-400 text-center">
+              في انتظار مسح الكود...
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 glass-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-white">سجل الدخول المباشر (Live Check-ins)</h3>
+              <span class="flex items-center gap-1.5 text-xs text-emerald-400 font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                مباشر
+              </span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-800 text-xs text-slate-400">
+                    <th class="pb-3 font-semibold">العضو</th>
+                    <th class="pb-3 font-semibold">الكود</th>
+                    <th class="pb-3 font-semibold">الباقة</th>
+                    <th class="pb-3 font-semibold">الوقت</th>
+                    <th class="pb-3 font-semibold">الحالة</th>
+                  </tr>
+                </thead>
+                <tbody id="live-checkins-table" class="divide-y divide-slate-800/60 text-sm">
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 3. البرمجة والربط مع SUPABASE (JAVASCRIPT) -->
+  <!-- ========================================== -->
+  <script>
+    const SUPABASE_URL = 'https://cntrfwndalaelijwmpkz.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNudHJmbndkYWxhZWxpandtcGt6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NDU1ODIsImV4cCI6MjExMjUyMTU4Mn0.MyX8bn4lrM8hIBX-2bEsdwzSjrIOFN0raLXr2ByUAA4';
+
+    let supabaseClient = null;
+    let isDemoMode = false;
+    let authMode = 'login';
+
+    if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
+    lucide.createIcons();
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (supabaseClient) {
+        try {
+          const { data: { session } } = await supabaseClient.auth.getSession();
+          if (session) {
+            showDashboard(session.user);
+          }
+        } catch (err) {
+          console.error('Session check error:', err);
+        }
+      }
+    });
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      const tabLogin = document.getElementById('tab-login');
+      const tabSignup = document.getElementById('tab-signup');
+      const gymField = document.getElementById('gym-name-field');
+      const submitBtn = document.getElementById('auth-submit-btn');
+
+      if (mode === 'login') {
+        tabLogin.className = 'py-2 text-sm font-bold rounded-lg bg-emerald-600 text-white transition';
+        tabSignup.className = 'py-2 text-sm font-bold rounded-lg text-slate-400 hover:text-white transition';
+        gymField.classList.add('hidden');
+        submitBtn.innerHTML = '<span>دخول إلى لوحة التحكم</span><i data-lucide="arrow-left" class="w-4 h-4"></i>';
+      } else {
+        tabSignup.className = 'py-2 text-sm font-bold rounded-lg bg-emerald-600 text-white transition';
+        tabLogin.className = 'py-2 text-sm font-bold rounded-lg text-slate-400 hover:text-white transition';
+        gymField.classList.remove('hidden');
+        submitBtn.innerHTML = '<span>إنشاء حساب الصالة الآن</span><i data-lucide="plus-circle" class="w-4 h-4"></i>';
+      }
+      lucide.createIcons();
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const gymName = document.getElementById('gym-name').value.trim();
+
+      if (!supabaseClient) {
+        showAlert('تعذر تهيئة اتصال Supabase. يمكنك استخدام وضع المعاينة التجريبي.', 'warning');
+        return;
+      }
+
+      try {
+        if (authMode === 'login') {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          showDashboard(data.user);
+        } else {
+          const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: { data: { gym_name: gymName || 'صالتي الرياضية' } }
+          });
+          if (error) throw error;
+
+          if (data.user) {
+            await supabaseClient.from('gyms').insert([{ name: gymName || 'صالتي الرياضية' }]);
+          }
+          showAlert('تم إنشاء الحساب بنجاح! تفقد بريدك الإلكتروني للتفعيل أو سجل الدخول.', 'success');
+        }
+      } catch (err) {
+        showAlert(err.message || 'حدث خطأ أثناء المصادقة', 'error');
+      }
+    }
+
+    function showAlert(msg, type) {
+      const box = document.getElementById('auth-alert');
+      box.classList.remove('hidden', 'bg-rose-500/20', 'text-rose-300', 'bg-emerald-500/20', 'text-emerald-300', 'bg-amber-500/20', 'text-amber-300');
+      if (type === 'error') box.classList.add('bg-rose-500/20', 'text-rose-300');
+      else if (type === 'success') box.classList.add('bg-emerald-500/20', 'text-emerald-300');
+      else box.classList.add('bg-amber-500/20', 'text-amber-300');
+      box.textContent = msg;
+    }
+
+    function enterDemoMode() {
+      isDemoMode = true;
+      showDashboard({ email: 'admin@gymcontrol.live', user_metadata: { gym_name: 'باور فيت جيم - سموحة' } });
+    }
+
+    async function showDashboard(user) {
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('dashboard-screen').classList.remove('hidden');
+
+      const gymTitle = user?.user_metadata?.gym_name || 'الصالة الرياضية الرئيسية';
+      document.getElementById('active-gym-name').textContent = gymTitle;
+
+      const badge = document.getElementById('connection-badge');
+      if (isDemoMode) {
+        badge.textContent = 'وضع تجريبي';
+        badge.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20';
+        loadDemoData();
+      } else {
+        badge.textContent = 'متصل بـ Supabase';
+        badge.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+        await loadSupabaseData();
+      }
+    }
+
+    async function loadSupabaseData() {
+      try {
+        const { count: activeCount } = await supabaseClient
+          .from('subscriptions')
+          .select('*', { count: 'exact', head: true })
+          .eq('status', 'active');
+
+        const today = new Date().toISOString().split('T')[0];
+        const { count: checkinCount } = await supabaseClient
+          .from('check_ins')
+          .select('*', { count: 'exact', head: true })
+          .gte('checked_in_at', today);
+
+        document.getElementById('stat-active-members').textContent = activeCount ?? 0;
+        document.getElementById('stat-today-checkins').textContent = checkinCount ?? 0;
+        renderCheckinsTable();
+      } catch (e) {
+        console.error('Error fetching Supabase stats:', e);
+      }
+    }
+
+    let demoCheckins = [
+      { name: 'أحمد محمود', code: 'GYM-101', plan: 'اشتراك 3 شهور VIP', time: 'منذ دقيقتين', status: 'allowed' },
+      { name: 'كريم طارق', code: 'GYM-104', plan: 'اشتراك شهري', time: 'منذ 11 دقيقة', status: 'allowed' },
+      { name: 'محمود سعيد', code: 'GYM-109', plan: 'باقة 12 حصة', time: 'منذ 25 دقيقة', status: 'denied_expired' },
+      { name: 'عمر خالد', code: 'GYM-115', plan: 'اشتراك سنوي', time: 'منذ 40 دقيقة', status: 'allowed' }
+    ];
+
+    function loadDemoData() {
+      document.getElementById('stat-active-members').textContent = '342';
+      document.getElementById('stat-today-checkins').textContent = '87';
+      document.getElementById('stat-monthly-revenue').textContent = '148,500 ج.م';
+      document.getElementById('stat-expiring-soon').textContent = '14';
+      renderCheckinsTable();
+    }
+
+    function renderCheckinsTable() {
+      const tbody = document.getElementById('live-checkins-table');
+      tbody.innerHTML = demoCheckins.map(item => `
+        <tr class="hover:bg-slate-900/40 transition">
+          <td class="py-3.5 font-bold text-white">${item.name}</td>
+          <td class="py-3.5 font-mono text-xs text-slate-400">${item.code}</td>
+          <td class="py-3.5 text-xs text-slate-300">${item.plan}</td>
+          <td class="py-3.5 text-xs text-slate-400">${item.time}</td>
+          <td class="py-3.5">
+            ${item.status === 'allowed'
+              ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">مسموح بالدخول</span>'
+              : '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20">اشتراك منتهي</span>'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function simulateCheckIn(e) {
+      e.preventDefault();
+      const input = document.getElementById('quick-checkin-code');
+      const code = input.value.trim().toUpperCase();
+      const resultBox = document.getElementById('checkin-result');
+
+      if (!code) return;
+
+      if (code === 'GYM-109') {
+        resultBox.className = 'mt-4 p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs text-rose-300 font-bold text-center';
+        resultBox.textContent = `❌ مرفوض (${code}): الاشتراك منتهي! يرجى التجديد.`;
+      } else {
+        resultBox.className = 'mt-4 p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs text-emerald-300 font-bold text-center';
+        resultBox.textContent = `✅ تم السماح بالدخول (${code}) - متبقي 24 يوماً في الاشتراك.`;
+        demoCheckins.unshift({ name: 'عضو مسجل (' + code + ')', code, plan: 'اشتراك نشط', time: 'الآن', status: 'allowed' });
+        renderCheckinsTable();
+      }
+      input.value = '';
+    }
+
+    async function handleLogout() {
+      if (supabaseClient && !isDemoMode) {
+        await supabaseClient.auth.signOut();
+      }
+      isDemoMode = false;
+      document.getElementById('dashboard-screen').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('translate-x-full');
+    }
+
+    function setActiveNav(el, section) {
+      document.querySelectorAll('.sidebar-link').forEach(link => link.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('page-title').textContent = el.innerText.trim();
+      if (window.innerWidth < 768) toggleSidebar();
+    }
+  </script>
+</body>
+</html>
