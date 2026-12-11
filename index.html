@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GymControl Pro | السباق الثاني - الأعضاء و QR والدخول</title>
+  <title>GymControl Pro | السباق الثالث - نقطة البيع والمخزون والمصروفات والأرباح</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -48,7 +48,7 @@
           <i data-lucide="dumbbell" class="w-8 h-8 text-white"></i>
         </div>
         <h1 class="text-2xl font-extrabold tracking-tight text-white">GymControl <span class="text-emerald-400">Pro</span></h1>
-        <p class="text-slate-400 text-sm mt-1">السباق الثاني: الأعضاء، اشتراكات QR، وفحص الدخول</p>
+        <p class="text-slate-400 text-sm mt-1">السباق الثالث: نقطة البيع، المخزون، المصروفات والأرباح</p>
       </div>
 
       <div class="grid grid-cols-2 bg-slate-900/90 p-1 rounded-xl mb-6 border border-slate-800">
@@ -121,7 +121,19 @@
         <nav class="px-3 space-y-1 mt-2">
           <button onclick="setSection('overview')" data-nav="overview" class="sidebar-link active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
             <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-            <span>نظرة عامة</span>
+            <span>نظرة عامة والأرباح</span>
+          </button>
+          <button onclick="setSection('pos')" data-nav="pos" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
+            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+            <span>نقطة البيع (POS)</span>
+          </button>
+          <button onclick="setSection('inventory')" data-nav="inventory" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
+            <i data-lucide="package" class="w-4 h-4"></i>
+            <span>المخزون والمنتجات</span>
+          </button>
+          <button onclick="setSection('expenses')" data-nav="expenses" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
+            <i data-lucide="receipt" class="w-4 h-4"></i>
+            <span>المصروفات والتقارير</span>
           </button>
           <button onclick="setSection('checkin')" data-nav="checkin" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
             <i data-lucide="scan-line" class="w-4 h-4"></i>
@@ -133,7 +145,7 @@
           </button>
           <button onclick="setSection('plans')" data-nav="plans" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
             <i data-lucide="credit-card" class="w-4 h-4"></i>
-            <span>الباقات والاشتراكات</span>
+            <span>الباقات</span>
           </button>
         </nav>
       </div>
@@ -153,13 +165,13 @@
           <button onclick="toggleSidebar()" class="md:hidden p-2 rounded-lg bg-slate-900 text-slate-300">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
-          <h2 id="page-title" class="text-lg font-bold text-white">نظرة عامة</h2>
+          <h2 id="page-title" class="text-lg font-bold text-white">نظرة عامة والأرباح</h2>
         </div>
 
         <div class="flex items-center gap-2.5">
-          <button onclick="setSection('checkin')" class="bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 border border-slate-700 transition">
-            <i data-lucide="qr-code" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">فحص QR</span>
+          <button onclick="setSection('pos')" class="bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 border border-slate-700 transition">
+            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">نقطة بيع</span>
           </button>
           <button onclick="openAddMemberModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl flex items-center gap-1.5 shadow-lg shadow-emerald-600/20 transition">
             <i data-lucide="user-plus" class="w-4 h-4"></i>
@@ -170,81 +182,304 @@
 
       <div class="p-6 space-y-6 max-w-7xl w-full mx-auto">
 
+        <!-- بطاقات الأداء المالي والتشغيلي -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="glass-card rounded-2xl p-5">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-semibold text-slate-400">إجمالي الأعضاء</span>
-              <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
-            </div>
-            <h3 id="stat-total-members" class="text-2xl font-extrabold text-white">0</h3>
-          </div>
-
-          <div class="glass-card rounded-2xl p-5">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-semibold text-slate-400">اشتراكات نشطة</span>
-              <i data-lucide="badge-check" class="w-4 h-4 text-teal-400"></i>
-            </div>
-            <h3 id="stat-active-subs" class="text-2xl font-extrabold text-emerald-400">0</h3>
-          </div>
-
-          <div class="glass-card rounded-2xl p-5">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-semibold text-slate-400">حضور اليوم</span>
-              <i data-lucide="scan-line" class="w-4 h-4 text-blue-400"></i>
-            </div>
-            <h3 id="stat-today-checkins" class="text-2xl font-extrabold text-white">0</h3>
-          </div>
-
-          <div class="glass-card rounded-2xl p-5">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-semibold text-slate-400">إجمالي المدفوعات</span>
-              <i data-lucide="wallet" class="w-4 h-4 text-purple-400"></i>
+              <span class="text-xs font-semibold text-slate-400">إجمالي الإيرادات (اشتراكات + POS)</span>
+              <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
             </div>
             <h3 id="stat-total-revenue" class="text-2xl font-extrabold text-white">0 ج.م</h3>
+            <p id="stat-revenue-breakdown" class="text-[11px] text-slate-400 mt-1">اشتراكات: 0 • مبيعات: 0</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-slate-400">إجمالي المصروفات</span>
+              <i data-lucide="trending-down" class="w-4 h-4 text-rose-400"></i>
+            </div>
+            <h3 id="stat-total-expenses" class="text-2xl font-extrabold text-rose-400">0 ج.م</h3>
+            <p class="text-[11px] text-slate-400 mt-1">تشغيل، صيانة، رواتب، مشتريات</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-slate-400">صافي الربح التقديري</span>
+              <i data-lucide="wallet" class="w-4 h-4 text-teal-400"></i>
+            </div>
+            <h3 id="stat-net-profit" class="text-2xl font-extrabold text-emerald-400">0 ج.م</h3>
+            <p id="stat-profit-margin" class="text-[11px] text-slate-400 mt-1">هامش الربح: 0%</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-slate-400">الاشتراكات النشطة / حضور اليوم</span>
+              <i data-lucide="users" class="w-4 h-4 text-blue-400"></i>
+            </div>
+            <h3 id="stat-active-subs" class="text-2xl font-extrabold text-white">0</h3>
+            <p id="stat-today-checkins" class="text-[11px] text-slate-400 mt-1">حضور اليوم: 0</p>
           </div>
         </div>
 
+        <!-- 1. نظرة عامة والأرباح -->
         <section id="section-overview" class="space-y-6">
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="glass-card rounded-2xl p-6">
-              <h3 class="font-bold text-white mb-1 flex items-center gap-2">
-                <i data-lucide="qr-code" class="w-5 h-5 text-emerald-400"></i>
-                <span>فحص دخول سريع بالباركود / الكود</span>
+            <div class="glass-card rounded-2xl p-6 space-y-4">
+              <h3 class="font-bold text-white flex items-center gap-2">
+                <i data-lucide="pie-chart" class="w-5 h-5 text-emerald-400"></i>
+                <span>ملخص الأرباح والتدفقات</span>
               </h3>
-              <p class="text-xs text-slate-400 mb-4">أدخل كود العضو (مثل GYM-101) للتحقق من صلاحية الاشتراك والمديونية.</p>
-              <form onsubmit="handleCheckInForm(event)" class="space-y-3">
-                <input type="text" id="overview-code-input" required placeholder="مثال: GYM-101" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-emerald-500">
-                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-sm transition">
-                  تحقق وتسجيل دخول
-                </button>
-              </form>
-              <div id="overview-checkin-feedback" class="mt-4 p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-400 text-center">
-                في انتظار إدخال أو مسح الكود...
+              <div class="space-y-3 text-sm">
+                <div class="flex justify-between items-center p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                  <span class="text-slate-300">إيرادات الاشتراكات</span>
+                  <span id="ov-sub-rev" class="font-bold text-emerald-400">0 ج.م</span>
+                </div>
+                <div class="flex justify-between items-center p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                  <span class="text-slate-300">مبيعات نقطة البيع (POS)</span>
+                  <span id="ov-pos-rev" class="font-bold text-blue-400">0 ج.م</span>
+                </div>
+                <div class="flex justify-between items-center p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                  <span class="text-slate-300">تكلفة البضاعة المباعة (COGS)</span>
+                  <span id="ov-cogs" class="font-bold text-amber-400">0 ج.م</span>
+                </div>
+                <div class="flex justify-between items-center p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                  <span class="text-slate-300">المصروفات التشغيلية</span>
+                  <span id="ov-exp" class="font-bold text-rose-400">0 ج.م</span>
+                </div>
               </div>
+              <button onclick="setSection('expenses')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition">
+                عرض التقرير المالي التفصيلي
+              </button>
             </div>
 
             <div class="lg:col-span-2 glass-card rounded-2xl p-6">
               <div class="flex items-center justify-between mb-4">
-                <h3 class="font-bold text-white">سجل الدخول الأخير</h3>
-                <button onclick="setSection('checkin')" class="text-xs text-emerald-400 hover:underline font-semibold">فتح شاشة الاستقبال الكاملة</button>
+                <h3 class="font-bold text-white">أحدث عمليات نقطة البيع (POS)</h3>
+                <button onclick="setSection('pos')" class="text-xs text-emerald-400 hover:underline font-semibold">فتح نقطة البيع</button>
               </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-right border-collapse">
                   <thead>
                     <tr class="border-b border-slate-800 text-xs text-slate-400">
-                      <th class="pb-3">العضو</th>
-                      <th class="pb-3">الكود</th>
+                      <th class="pb-3">رقم الفاتورة</th>
+                      <th class="pb-3">الأصناف</th>
+                      <th class="pb-3">الدفع</th>
+                      <th class="pb-3">الإجمالي</th>
                       <th class="pb-3">الوقت</th>
-                      <th class="pb-3">النتيجة</th>
                     </tr>
                   </thead>
-                  <tbody id="recent-checkins-tbody" class="divide-y divide-slate-800/60 text-sm"></tbody>
+                  <tbody id="overview-pos-tbody" class="divide-y divide-slate-800/60 text-sm"></tbody>
                 </table>
               </div>
             </div>
           </div>
         </section>
 
+        <!-- 2. نقطة البيع (POS) -->
+        <section id="section-pos" class="hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- قائمة المنتجات -->
+            <div class="lg:col-span-2 glass-card rounded-2xl p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-bold text-white text-base">منتجات الكافيتيريا والمكملات</h3>
+                  <p class="text-xs text-slate-400">اضغط على أي منتج لإضافته إلى سلة الفاتورة وخصمه تلقائياً من المخزون.</p>
+                </div>
+                <input type="text" id="pos-search-input" oninput="renderPosProducts()" placeholder="بحث عن منتج..." class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 w-52">
+              </div>
+
+              <div id="pos-products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
+            </div>
+
+            <!-- سلة الفاتورة -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                  <h3 class="font-bold text-white flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-emerald-400"></i>
+                    <span>فاتورة البيع الحالية</span>
+                  </h3>
+                  <button onclick="clearCart()" class="text-xs text-rose-400 hover:underline font-bold">تفريغ</button>
+                </div>
+
+                <div id="pos-cart-items" class="space-y-2.5 max-h-64 overflow-y-auto pr-1 text-sm">
+                  <p class="text-xs text-slate-500 text-center py-8">السلة فارغة — اختر منتجات من القائمة</p>
+                </div>
+              </div>
+
+              <div class="border-t border-slate-800 pt-4 space-y-3">
+                <div>
+                  <label class="block text-xs text-slate-300 mb-1">ربط بمشترك (اختياري)</label>
+                  <select id="pos-member-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                    <option value="">عميل نقدي / زائر</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs text-slate-300 mb-1">طريقة الدفع</label>
+                  <select id="pos-payment-method" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                    <option value="cash">نقدي (Cash)</option>
+                    <option value="instapay">InstaPay / محفظة إلكترونية</option>
+                    <option value="card">بطاقة بنكية (Card)</option>
+                  </select>
+                </div>
+
+                <div class="flex items-center justify-between text-base font-extrabold pt-1">
+                  <span class="text-slate-300">الإجمالي المطلوب:</span>
+                  <span id="pos-cart-total" class="text-emerald-400">0 ج.م</span>
+                </div>
+
+                <button onclick="checkoutPosCart()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl shadow-lg shadow-emerald-600/20 text-sm transition">
+                  إتمام البيع وإصدار الفاتورة
+                </button>
+                <div id="pos-checkout-alert" class="hidden p-2.5 rounded-xl text-xs font-bold text-center"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="font-bold text-white mb-4">سجل فواتير المبيعات</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-800 text-xs text-slate-400">
+                    <th class="pb-3">رقم الفاتورة</th>
+                    <th class="pb-3">العميل / العضو</th>
+                    <th class="pb-3">الأصناف</th>
+                    <th class="pb-3">طريقة الدفع</th>
+                    <th class="pb-3">الإجمالي</th>
+                    <th class="pb-3">التاريخ والوقت</th>
+                  </tr>
+                </thead>
+                <tbody id="pos-sales-tbody" class="divide-y divide-slate-800/60 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. المخزون والمنتجات -->
+        <section id="section-inventory" class="hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="glass-card rounded-2xl p-6">
+              <h3 class="font-bold text-white mb-4">إضافة منتج جديد للمخزون</h3>
+              <form onsubmit="handleAddProduct(event)" class="space-y-3">
+                <div>
+                  <label class="block text-xs text-slate-300 mb-1">اسم المنتج *</label>
+                  <input type="text" id="prod-name" required placeholder="مثال: واي بروتين سكوب" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-300 mb-1">الفئة</label>
+                  <select id="prod-category" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                    <option value="مكملات غذائية">مكملات غذائية</option>
+                    <option value="مشروبات وطاقة">مشروبات وطاقة</option>
+                    <option value="إكسسوارات رياضية">إكسسوارات رياضية</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <div>
+                    <label class="block text-xs text-slate-300 mb-1">سعر التكلفة</label>
+                    <input type="number" id="prod-cost" required min="0" step="0.5" placeholder="30" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                  </div>
+                  <div>
+                    <label class="block text-xs text-slate-300 mb-1">سعر البيع</label>
+                    <input type="number" id="prod-price" required min="0" step="0.5" placeholder="55" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                  </div>
+                  <div>
+                    <label class="block text-xs text-slate-300 mb-1">الكمية</label>
+                    <input type="number" id="prod-stock" required min="0" value="20" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                  </div>
+                </div>
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-sm transition">
+                  إضافة للمخزون
+                </button>
+              </form>
+            </div>
+
+            <div class="lg:col-span-2 glass-card rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-white">جرد المخزون الحالي</h3>
+                <span id="inventory-value-badge" class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">قيمة المخزون: 0 ج.م</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-800 text-xs text-slate-400">
+                      <th class="pb-3">المنتج</th>
+                      <th class="pb-3">الفئة</th>
+                      <th class="pb-3">التكلفة</th>
+                      <th class="pb-3">البيع</th>
+                      <th class="pb-3">الرصيد</th>
+                      <th class="pb-3">تعديل سريع</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventory-tbody" class="divide-y divide-slate-800/60 text-sm"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. المصروفات والتقارير -->
+        <section id="section-expenses" class="hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="glass-card rounded-2xl p-6">
+              <h3 class="font-bold text-white mb-4">تسجيل مصروف جديد</h3>
+              <form onsubmit="handleAddExpense(event)" class="space-y-3">
+                <div>
+                  <label class="block text-xs text-slate-300 mb-1">بند المصروف *</label>
+                  <input type="text" id="exp-title" required placeholder="مثال: فاتورة كهرباء / صيانة أجهزة" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs text-slate-300 mb-1">التصنيف</label>
+                    <select id="exp-category" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                      <option value="تشغيل ومرافق">تشغيل ومرافق</option>
+                      <option value="رواتب ومدربين">رواتب ومدربين</option>
+                      <option value="صيانة وتجهيزات">صيانة وتجهيزات</option>
+                      <option value="نظافة وتسويق">نظافة وتسويق</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs text-slate-300 mb-1">المبلغ (ج.م) *</label>
+                    <input type="number" id="exp-amount" required min="0.5" step="0.5" placeholder="1200" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-300 mb-1">التاريخ</label>
+                  <input type="date" id="exp-date" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                </div>
+                <button type="submit" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 rounded-xl text-sm transition">
+                  تسجيل المصروف
+                </button>
+              </form>
+            </div>
+
+            <div class="lg:col-span-2 glass-card rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-white">سجل المصروفات التشغيلية</h3>
+                <button onclick="exportFinancialSummaryCsv()" class="bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs font-bold px-3.5 py-2 rounded-xl border border-slate-700 transition">
+                  تصدير ملخص CSV
+                </button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-800 text-xs text-slate-400">
+                      <th class="pb-3">البند</th>
+                      <th class="pb-3">التصنيف</th>
+                      <th class="pb-3">التاريخ</th>
+                      <th class="pb-3">المبلغ</th>
+                      <th class="pb-3">حذف</th>
+                    </tr>
+                  </thead>
+                  <tbody id="expenses-tbody" class="divide-y divide-slate-800/60 text-sm"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. فحص الدخول و QR -->
         <section id="section-checkin" class="hidden space-y-6">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="glass-card rounded-2xl p-6 space-y-4">
@@ -254,37 +489,33 @@
                   <span>ماسح كود QR بالكاميرا</span>
                 </h3>
                 <div class="flex gap-2">
-                  <button onclick="startQrScanner()" id="btn-start-scan" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">تشغيل الكاميرا</button>
-                  <button onclick="stopQrScanner()" id="btn-stop-scan" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg transition">إيقاف</button>
+                  <button onclick="startQrScanner()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">تشغيل الكاميرا</button>
+                  <button onclick="stopQrScanner()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg transition">إيقاف</button>
                 </div>
               </div>
-              <div id="qr-reader" class="w-full rounded-xl overflow-hidden bg-slate-950 border border-slate-800 min-h-[260px] flex items-center justify-center text-xs text-slate-500">
+              <div id="qr-reader" class="w-full rounded-xl overflow-hidden bg-slate-950 border border-slate-800 min-h-[240px] flex items-center justify-center text-xs text-slate-500">
                 اضغط "تشغيل الكاميرا" لمسح كود QR الخاص بالمشترك
               </div>
             </div>
 
             <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
               <div>
-                <h3 class="font-bold text-white mb-1">إدخال يدوي أو عبر Barcode Scanner</h3>
-                <p class="text-xs text-slate-400 mb-4">أجهزة الباركود المكتبية تكتب الكود وتضغط Enter تلقائياً.</p>
-                <form onsubmit="handleCheckInForm(event)" class="flex gap-2">
-                  <input type="text" id="gate-code-input" required placeholder="أدخل كود العضو مثل GYM-101" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white font-mono focus:outline-none focus:border-emerald-500">
-                  <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-3 rounded-xl text-sm transition shrink-0">
-                    فحص
-                  </button>
+                <h3 class="font-bold text-white mb-1">إدخال كود العضو / الباركود</h3>
+                <form onsubmit="handleCheckInForm(event)" class="flex gap-2 mt-3">
+                  <input type="text" id="gate-code-input" required placeholder="مثال: GYM-101" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white font-mono focus:outline-none focus:border-emerald-500">
+                  <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-3 rounded-xl text-sm transition">فحص</button>
                 </form>
               </div>
 
               <div id="gate-result-card" class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 text-center space-y-1">
-                <p class="text-xs text-slate-400">حالة آخر عملية دخول</p>
                 <p id="gate-result-title" class="text-base font-extrabold text-slate-300">بانتظار الفحص</p>
-                <p id="gate-result-desc" class="text-xs text-slate-400">سيظهر هنا اسم المشترك، أيام الاشتراك المتبقية، أو سبب الرفض.</p>
+                <p id="gate-result-desc" class="text-xs text-slate-400">سيظهر هنا حالة الاشتراك والمديونية.</p>
               </div>
             </div>
           </div>
 
           <div class="glass-card rounded-2xl p-6">
-            <h3 class="font-bold text-white mb-4">سجل الدخول الكامل</h3>
+            <h3 class="font-bold text-white mb-4">سجل الدخول</h3>
             <div class="overflow-x-auto">
               <table class="w-full text-right border-collapse">
                 <thead>
@@ -293,7 +524,7 @@
                     <th class="pb-3">الكود</th>
                     <th class="pb-3">الوقت</th>
                     <th class="pb-3">الحالة</th>
-                    <th class="pb-3">ملاحظة</th>
+                    <th class="pb-3">السبب</th>
                   </tr>
                 </thead>
                 <tbody id="full-checkins-tbody" class="divide-y divide-slate-800/60 text-sm"></tbody>
@@ -302,31 +533,26 @@
           </div>
         </section>
 
+        <!-- 6. الأعضاء والاشتراكات -->
         <section id="section-members" class="hidden space-y-6">
           <div class="glass-card rounded-2xl p-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-              <div>
-                <h3 class="font-bold text-white text-base">قائمة الأعضاء وبطاقات QR</h3>
-                <p class="text-xs text-slate-400">إدارة الأعضاء، تجديد أو إضافة اشتراك، وعرض/طباعة كود QR لكل عضو.</p>
-              </div>
+              <h3 class="font-bold text-white text-base">قائمة الأعضاء وبطاقات QR</h3>
               <div class="flex items-center gap-2">
-                <input type="text" id="member-search-input" oninput="renderMembersTable()" placeholder="بحث بالاسم أو الكود أو الهاتف..." class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 w-60">
-                <button onclick="openAddMemberModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
-                  + عضو جديد
-                </button>
+                <input type="text" id="member-search-input" oninput="renderMembersTable()" placeholder="بحث بالاسم أو الكود..." class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white w-56">
+                <button onclick="openAddMemberModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl">+ عضو جديد</button>
               </div>
             </div>
-
             <div class="overflow-x-auto">
               <table class="w-full text-right border-collapse">
                 <thead>
                   <tr class="border-b border-slate-800 text-xs text-slate-400">
                     <th class="pb-3">الكود</th>
-                    <th class="pb-3">الاسم الكامل</th>
+                    <th class="pb-3">الاسم</th>
                     <th class="pb-3">الهاتف</th>
-                    <th class="pb-3">الاشتراك الحالي</th>
+                    <th class="pb-3">الاشتراك</th>
                     <th class="pb-3">ينتهي في</th>
-                    <th class="pb-3">المتبقي عليه</th>
+                    <th class="pb-3">المتبقي</th>
                     <th class="pb-3">إجراءات</th>
                   </tr>
                 </thead>
@@ -336,18 +562,19 @@
           </div>
         </section>
 
+        <!-- 7. الباقات -->
         <section id="section-plans" class="hidden space-y-6">
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div class="glass-card rounded-2xl p-6">
-              <h3 class="font-bold text-white mb-4">إضافة باقة اشتراك جديدة</h3>
+              <h3 class="font-bold text-white mb-4">إضافة باقة اشتراك</h3>
               <form onsubmit="handleAddPlan(event)" class="space-y-3">
                 <div>
                   <label class="block text-xs text-slate-300 mb-1">اسم الباقة</label>
-                  <input type="text" id="plan-title" required placeholder="مثال: اشتراك شهر كامل" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                  <input type="text" id="plan-title" required placeholder="مثال: اشتراك شهري" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                   <div>
-                    <label class="block text-xs text-slate-300 mb-1">المدة (بالأيام)</label>
+                    <label class="block text-xs text-slate-300 mb-1">الأيام</label>
                     <input type="number" id="plan-days" required min="1" value="30" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
                   </div>
                   <div>
@@ -355,12 +582,9 @@
                     <input type="number" id="plan-price" required min="0" step="0.5" placeholder="600" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
                   </div>
                 </div>
-                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-sm transition">
-                  حفظ الباقة
-                </button>
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-sm">حفظ الباقة</button>
               </form>
             </div>
-
             <div class="lg:col-span-2 glass-card rounded-2xl p-6">
               <h3 class="font-bold text-white mb-4">الباقات المتاحة</h3>
               <div id="plans-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
@@ -372,9 +596,7 @@
     </main>
   </div>
 
-  <!-- ========================================== -->
-  <!-- 3. نافذة إضافة مشترك جديد (MODAL)         -->
-  <!-- ========================================== -->
+  <!-- نافذة إضافة مشترك -->
   <div id="add-member-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl w-full max-w-lg p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -385,17 +607,17 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs text-slate-300 mb-1">الاسم الكامل *</label>
-            <input type="text" id="new-member-name" required placeholder="مثال: كريم حسن" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+            <input type="text" id="new-member-name" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
           </div>
           <div>
             <label class="block text-xs text-slate-300 mb-1">رقم الهاتف *</label>
-            <input type="text" id="new-member-phone" required placeholder="010xxxxxxxx" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+            <input type="text" id="new-member-phone" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs text-slate-300 mb-1">كود العضوية (QR)</label>
-            <input type="text" id="new-member-code" placeholder="تلقائي إذا تُرك فارغاً" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white font-mono">
+            <input type="text" id="new-member-code" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white font-mono">
           </div>
           <div>
             <label class="block text-xs text-slate-300 mb-1">النوع</label>
@@ -423,9 +645,7 @@
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- 4. نافذة بطاقة العضو و QR CODE (MODAL)     -->
-  <!-- ========================================== -->
+  <!-- نافذة بطاقة QR -->
   <div id="qr-card-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl w-full max-w-sm p-6 text-center space-y-4">
       <div class="flex items-center justify-between">
@@ -441,8 +661,8 @@
       </div>
       <p id="qr-card-sub" class="text-xs text-slate-300"></p>
       <div class="flex gap-2 pt-1">
-        <button onclick="window.print()" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">طباعة البطاقة</button>
-        <button onclick="quickTestMemberQr()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">تجربة فحص الدخول</button>
+        <button onclick="window.print()" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">طباعة</button>
+        <button onclick="quickTestMemberQr()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">تجربة فحص</button>
       </div>
     </div>
   </div>
@@ -457,6 +677,7 @@
     let currentGymId = null;
     let html5QrScanner = null;
     let selectedQrCode = '';
+    let cart = [];
 
     let state = {
       plans: [
@@ -491,8 +712,29 @@
         }
       ],
       checkins: [
-        { id: 'c-1', member_name: 'أحمد محمود', member_code: 'GYM-101', checked_in_at: new Date().toISOString(), status: 'allowed', reason: 'اشتراك سارٍ' },
-        { id: 'c-2', member_name: 'سارة علي', member_code: 'GYM-102', checked_in_at: new Date(Date.now() - 1800000).toISOString(), status: 'denied_expired', reason: 'الاشتراك منتهي' }
+        { id: 'c-1', member_name: 'أحمد محمود', member_code: 'GYM-101', checked_in_at: new Date().toISOString(), status: 'allowed', reason: 'اشتراك سارٍ' }
+      ],
+      products: [
+        { id: 'p-1', name: 'مياه معدنية كبيرة', category: 'مشروبات وطاقة', cost_price: 5, sell_price: 10, stock_qty: 45 },
+        { id: 'p-2', name: 'مشروب طاقة باور', category: 'مشروبات وطاقة', cost_price: 22, sell_price: 35, stock_qty: 24 },
+        { id: 'p-3', name: 'سكوب واي بروتين', category: 'مكملات غذائية', cost_price: 35, sell_price: 60, stock_qty: 18 },
+        { id: 'p-4', name: 'قفاز تمرين رياضي', category: 'إكسسوارات رياضية', cost_price: 90, sell_price: 160, stock_qty: 8 }
+      ],
+      sales: [
+        {
+          id: 's-1',
+          invoice_number: 'INV-1001',
+          member_name: 'أحمد محمود',
+          items_summary: 'مياه معدنية كبيرة ×2، مشروب طاقة باور ×1',
+          payment_method: 'cash',
+          total_amount: 55,
+          cogs_amount: 32,
+          created_at: new Date().toISOString()
+        }
+      ],
+      expenses: [
+        { id: 'e-1', title: 'فاتورة كهرباء الصالة', category: 'تشغيل ومرافق', amount: 1450, expense_date: '2026-12-05' },
+        { id: 'e-2', title: 'صيانة جهاز السير الكهربائي', category: 'صيانة وتجهيزات', amount: 650, expense_date: '2026-12-08' }
       ]
     };
 
@@ -500,15 +742,14 @@
       supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     }
 
+    document.getElementById('exp-date').value = new Date().toISOString().split('T')[0];
     lucide.createIcons();
 
     window.addEventListener('DOMContentLoaded', async () => {
       if (supabaseClient) {
         try {
           const { data: { session } } = await supabaseClient.auth.getSession();
-          if (session) {
-            await initApp(session.user, false);
-          }
+          if (session) await initApp(session.user, false);
         } catch (err) {
           console.error('Session error:', err);
         }
@@ -599,6 +840,7 @@
       }
 
       populatePlanSelect();
+      populatePosMemberSelect();
       refreshAllViews();
     }
 
@@ -639,7 +881,6 @@
           .select('*, members(full_name, member_code)')
           .order('checked_in_at', { ascending: false })
           .limit(30);
-
         if (checkinsData) {
           state.checkins = checkinsData.map(c => ({
             id: c.id,
@@ -650,32 +891,423 @@
             reason: c.reason || ''
           }));
         }
+
+        const { data: prodsData } = await supabaseClient.from('products').select('*').order('created_at', { ascending: false });
+        if (prodsData && prodsData.length > 0) state.products = prodsData;
+
+        const { data: salesData } = await supabaseClient.from('pos_sales').select('*').order('created_at', { ascending: false }).limit(30);
+        if (salesData) {
+          state.sales = salesData.map(s => ({
+            id: s.id,
+            invoice_number: s.invoice_number,
+            member_name: s.member_name || 'عميل نقدي',
+            items_summary: s.items_summary || '-',
+            payment_method: s.payment_method || 'cash',
+            total_amount: Number(s.total_amount || 0),
+            cogs_amount: Number(s.cogs_amount || 0),
+            created_at: s.created_at
+          }));
+        }
+
+        const { data: expData } = await supabaseClient.from('expenses').select('*').order('expense_date', { ascending: false });
+        if (expData) {
+          state.expenses = expData.map(e => ({
+            id: e.id,
+            title: e.title,
+            category: e.category || 'تشغيل ومرافق',
+            amount: Number(e.amount || 0),
+            expense_date: e.expense_date
+          }));
+        }
       } catch (err) {
         console.error('Supabase load error:', err);
       }
     }
 
     function refreshAllViews() {
-      updateStats();
+      updateFinancialStats();
+      renderPosProducts();
+      renderCart();
+      renderSalesTable();
+      renderInventoryTable();
+      renderExpensesTable();
       renderCheckins();
       renderMembersTable();
       renderPlansGrid();
+      populatePosMemberSelect();
       lucide.createIcons();
     }
 
-    function updateStats() {
-      const totalMembers = state.members.length;
+    function updateFinancialStats() {
+      const subRevenue = state.members.reduce((sum, m) => sum + Number(m.sub?.paid_amount || 0), 0);
+      const posRevenue = state.sales.reduce((sum, s) => sum + Number(s.total_amount || 0), 0);
+      const totalRevenue = subRevenue + posRevenue;
+
+      const cogsTotal = state.sales.reduce((sum, s) => sum + Number(s.cogs_amount || 0), 0);
+      const expTotal = state.expenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+      const netProfit = totalRevenue - cogsTotal - expTotal;
+      const margin = totalRevenue > 0 ? ((netProfit / totalRevenue) * 100).toFixed(1) : '0.0';
+
       const activeSubs = state.members.filter(m => m.sub && getEffectiveSubStatus(m.sub) === 'active').length;
       const todayStr = new Date().toISOString().split('T')[0];
       const todayCheckins = state.checkins.filter(c => c.checked_in_at && c.checked_in_at.startsWith(todayStr) && c.status === 'allowed').length;
-      const totalRevenue = state.members.reduce((sum, m) => sum + Number(m.sub?.paid_amount || 0), 0);
 
-      document.getElementById('stat-total-members').textContent = totalMembers;
-      document.getElementById('stat-active-subs').textContent = activeSubs;
-      document.getElementById('stat-today-checkins').textContent = todayCheckins;
       document.getElementById('stat-total-revenue').textContent = totalRevenue.toLocaleString('ar-EG') + ' ج.م';
+      document.getElementById('stat-revenue-breakdown').textContent = `اشتراكات: ${subRevenue.toLocaleString('ar-EG')} • مبيعات: ${posRevenue.toLocaleString('ar-EG')}`;
+      document.getElementById('stat-total-expenses').textContent = expTotal.toLocaleString('ar-EG') + ' ج.م';
+
+      const profitEl = document.getElementById('stat-net-profit');
+      profitEl.textContent = netProfit.toLocaleString('ar-EG') + ' ج.م';
+      profitEl.className = netProfit >= 0 ? 'text-2xl font-extrabold text-emerald-400' : 'text-2xl font-extrabold text-rose-400';
+
+      document.getElementById('stat-profit-margin').textContent = `هامش صافي الربح: ${margin}%`;
+      document.getElementById('stat-active-subs').textContent = `${activeSubs} / ${state.members.length}`;
+      document.getElementById('stat-today-checkins').textContent = `حضور اليوم: ${todayCheckins}`;
+
+      document.getElementById('ov-sub-rev').textContent = subRevenue.toLocaleString('ar-EG') + ' ج.م';
+      document.getElementById('ov-pos-rev').textContent = posRevenue.toLocaleString('ar-EG') + ' ج.م';
+      document.getElementById('ov-cogs').textContent = cogsTotal.toLocaleString('ar-EG') + ' ج.م';
+      document.getElementById('ov-exp').textContent = expTotal.toLocaleString('ar-EG') + ' ج.م';
+
+      const invValue = state.products.reduce((sum, p) => sum + (Number(p.cost_price || 0) * Number(p.stock_qty || 0)), 0);
+      document.getElementById('inventory-value-badge').textContent = `قيمة المخزون (تكلفة): ${invValue.toLocaleString('ar-EG')} ج.م`;
     }
 
+    // --- نقطة البيع (POS) ---
+    function renderPosProducts() {
+      const q = (document.getElementById('pos-search-input')?.value || '').trim().toLowerCase();
+      const list = state.products.filter(p => !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+
+      document.getElementById('pos-products-grid').innerHTML = list.map(p => {
+        const outOfStock = Number(p.stock_qty) <= 0;
+        return `
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between gap-3 ${outOfStock ? 'opacity-50' : 'hover:border-emerald-500/40'} transition">
+            <div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+                <span>${p.category}</span>
+                <span class="${Number(p.stock_qty) <= 5 ? 'text-amber-400 font-bold' : 'text-slate-400'}">رصيد: ${p.stock_qty}</span>
+              </div>
+              <h4 class="font-bold text-white text-sm">${p.name}</h4>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-sm font-extrabold text-emerald-400">${Number(p.sell_price).toLocaleString('ar-EG')} ج.م</span>
+              <button ${outOfStock ? 'disabled' : ''} onclick="addToCart('${p.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-700 text-white text-xs font-bold transition">
+                ${outOfStock ? 'نفد' : '+ إضافة'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addToCart(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod || Number(prod.stock_qty) <= 0) return;
+
+      const existing = cart.find(item => item.product_id === productId);
+      if (existing) {
+        if (existing.qty + 1 > Number(prod.stock_qty)) return;
+        existing.qty += 1;
+      } else {
+        cart.push({
+          product_id: prod.id,
+          name: prod.name,
+          sell_price: Number(prod.sell_price),
+          cost_price: Number(prod.cost_price),
+          qty: 1
+        });
+      }
+      renderCart();
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = cart.findIndex(item => item.product_id === productId);
+      if (idx === -1) return;
+      const prod = state.products.find(p => p.id === productId);
+      const nextQty = cart[idx].qty + delta;
+      if (nextQty <= 0) {
+        cart.splice(idx, 1);
+      } else if (prod && nextQty <= Number(prod.stock_qty)) {
+        cart[idx].qty = nextQty;
+      }
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('pos-cart-items');
+      const totalEl = document.getElementById('pos-cart-total');
+
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-500 text-center py-8">السلة فارغة — اختر منتجات من القائمة</p>';
+        totalEl.textContent = '0 ج.م';
+        return;
+      }
+
+      const total = cart.reduce((sum, i) => sum + (i.sell_price * i.qty), 0);
+      totalEl.textContent = total.toLocaleString('ar-EG') + ' ج.م';
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="min-w-0">
+            <p class="font-bold text-white text-xs truncate">${item.name}</p>
+            <p class="text-[11px] text-emerald-400">${(item.sell_price * item.qty).toLocaleString('ar-EG')} ج.م</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="updateCartQty('${item.product_id}', -1)" class="w-6 h-6 rounded-md bg-slate-800 text-white text-xs font-bold">-</button>
+            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+            <button onclick="updateCartQty('${item.product_id}', 1)" class="w-6 h-6 rounded-md bg-slate-800 text-white text-xs font-bold">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function populatePosMemberSelect() {
+      const sel = document.getElementById('pos-member-select');
+      if (!sel) return;
+      const currentVal = sel.value;
+      sel.innerHTML = '<option value="">عميل نقدي / زائر</option>' +
+        state.members.map(m => `<option value="${m.id}">${m.full_name} (${m.member_code})</option>`).join('');
+      sel.value = currentVal;
+    }
+
+    async function checkoutPosCart() {
+      const alertBox = document.getElementById('pos-checkout-alert');
+      alertBox.classList.add('hidden');
+      if (cart.length === 0) return;
+
+      const memberId = document.getElementById('pos-member-select').value || null;
+      const memberObj = state.members.find(m => m.id === memberId);
+      const memberName = memberObj ? memberObj.full_name : 'عميل نقدي';
+      const paymentMethod = document.getElementById('pos-payment-method').value;
+
+      const totalAmount = cart.reduce((sum, i) => sum + (i.sell_price * i.qty), 0);
+      const cogsAmount = cart.reduce((sum, i) => sum + (i.cost_price * i.qty), 0);
+      const summary = cart.map(i => `${i.name} ×${i.qty}`).join('، ');
+      const invNumber = 'INV-' + Math.floor(1000 + Math.random() * 9000);
+
+      for (const item of cart) {
+        const prod = state.products.find(p => p.id === item.product_id);
+        if (prod) {
+          prod.stock_qty = Math.max(0, Number(prod.stock_qty) - item.qty);
+          if (!isDemoMode && supabaseClient) {
+            try {
+              await supabaseClient.from('products').update({ stock_qty: prod.stock_qty }).eq('id', prod.id);
+            } catch (err) {
+              console.error('Stock update error:', err);
+            }
+          }
+        }
+      }
+
+      const newSale = {
+        id: 's-' + Date.now(),
+        invoice_number: invNumber,
+        member_name: memberName,
+        items_summary: summary,
+        payment_method: paymentMethod,
+        total_amount: totalAmount,
+        cogs_amount: cogsAmount,
+        created_at: new Date().toISOString()
+      };
+
+      state.sales.unshift(newSale);
+
+      if (!isDemoMode && supabaseClient) {
+        try {
+          await supabaseClient.from('pos_sales').insert([{
+            gym_id: currentGymId,
+            member_id: memberId,
+            member_name: memberName,
+            items_summary: summary,
+            payment_method: paymentMethod,
+            total_amount: totalAmount,
+            cogs_amount: cogsAmount
+          }]);
+        } catch (err) {
+          console.error('Save sale error:', err);
+        }
+      }
+
+      cart = [];
+      refreshAllViews();
+
+      alertBox.className = 'p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold text-center';
+      alertBox.textContent = `تم إصدار الفاتورة ${invNumber} بقيمة ${totalAmount.toLocaleString('ar-EG')} ج.م وتحديث المخزون.`;
+    }
+
+    function renderSalesTable() {
+      const pmMap = { cash: 'نقدي', instapay: 'InstaPay / محفظة', card: 'بطاقة' };
+      const formatTime = iso => {
+        try {
+          return new Date(iso).toLocaleString('ar-EG', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        } catch {
+          return 'الآن';
+        }
+      };
+
+      document.getElementById('overview-pos-tbody').innerHTML = state.sales.slice(0, 5).map(s => `
+        <tr class="hover:bg-slate-900/40">
+          <td class="py-3 font-mono text-xs text-emerald-400 font-bold">${s.invoice_number}</td>
+          <td class="py-3 text-xs text-slate-200">${s.items_summary}</td>
+          <td class="py-3 text-xs text-slate-400">${pmMap[s.payment_method] || s.payment_method}</td>
+          <td class="py-3 font-bold text-white">${Number(s.total_amount).toLocaleString('ar-EG')} ج.م</td>
+          <td class="py-3 text-xs text-slate-400">${formatTime(s.created_at)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('pos-sales-tbody').innerHTML = state.sales.map(s => `
+        <tr class="hover:bg-slate-900/40">
+          <td class="py-3 font-mono text-xs text-emerald-400 font-bold">${s.invoice_number}</td>
+          <td class="py-3 font-bold text-white text-xs">${s.member_name}</td>
+          <td class="py-3 text-xs text-slate-300">${s.items_summary}</td>
+          <td class="py-3 text-xs text-slate-400">${pmMap[s.payment_method] || s.payment_method}</td>
+          <td class="py-3 font-bold text-emerald-400">${Number(s.total_amount).toLocaleString('ar-EG')} ج.م</td>
+          <td class="py-3 text-xs text-slate-400">${formatTime(s.created_at)}</td>
+        </tr>
+      `).join('');
+    }
+
+    // --- المخزون ---
+    async function handleAddProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById('prod-name').value.trim();
+      const category = document.getElementById('prod-category').value;
+      const cost_price = Number(document.getElementById('prod-cost').value);
+      const sell_price = Number(document.getElementById('prod-price').value);
+      const stock_qty = Number(document.getElementById('prod-stock').value);
+      if (!name) return;
+
+      const newProd = { id: 'p-' + Date.now(), gym_id: currentGymId, name, category, cost_price, sell_price, stock_qty };
+      state.products.unshift(newProd);
+
+      if (!isDemoMode && supabaseClient) {
+        try {
+          const { data } = await supabaseClient.from('products').insert([newProd]).select().single();
+          if (data) newProd.id = data.id;
+        } catch (err) {
+          console.error('Add product error:', err);
+        }
+      }
+
+      e.target.reset();
+      document.getElementById('prod-stock').value = 20;
+      refreshAllViews();
+    }
+
+    async function adjustStock(productId, delta) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      prod.stock_qty = Math.max(0, Number(prod.stock_qty) + delta);
+
+      if (!isDemoMode && supabaseClient) {
+        try {
+          await supabaseClient.from('products').update({ stock_qty: prod.stock_qty }).eq('id', productId);
+        } catch (err) {
+          console.error('Adjust stock error:', err);
+        }
+      }
+      refreshAllViews();
+    }
+
+    function renderInventoryTable() {
+      document.getElementById('inventory-tbody').innerHTML = state.products.map(p => `
+        <tr class="hover:bg-slate-900/40">
+          <td class="py-3 font-bold text-white">${p.name}</td>
+          <td class="py-3 text-xs text-slate-400">${p.category}</td>
+          <td class="py-3 text-xs text-slate-300">${Number(p.cost_price).toLocaleString('ar-EG')} ج.م</td>
+          <td class="py-3 text-xs font-bold text-emerald-400">${Number(p.sell_price).toLocaleString('ar-EG')} ج.م</td>
+          <td class="py-3 font-bold ${Number(p.stock_qty) <= 5 ? 'text-amber-400' : 'text-white'}">${p.stock_qty}</td>
+          <td class="py-3 flex items-center gap-1.5">
+            <button onclick="adjustStock('${p.id}', 5)" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold">+5</button>
+            <button onclick="adjustStock('${p.id}', -1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">-1</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // --- المصروفات والتقارير ---
+    async function handleAddExpense(e) {
+      e.preventDefault();
+      const title = document.getElementById('exp-title').value.trim();
+      const category = document.getElementById('exp-category').value;
+      const amount = Number(document.getElementById('exp-amount').value);
+      const expense_date = document.getElementById('exp-date').value || new Date().toISOString().split('T')[0];
+      if (!title || !amount) return;
+
+      const newExp = { id: 'e-' + Date.now(), gym_id: currentGymId, title, category, amount, expense_date };
+      state.expenses.unshift(newExp);
+
+      if (!isDemoMode && supabaseClient) {
+        try {
+          const { data } = await supabaseClient.from('expenses').insert([newExp]).select().single();
+          if (data) newExp.id = data.id;
+        } catch (err) {
+          console.error('Add expense error:', err);
+        }
+      }
+
+      e.target.reset();
+      document.getElementById('exp-date').value = new Date().toISOString().split('T')[0];
+      refreshAllViews();
+    }
+
+    async function deleteExpense(expId) {
+      state.expenses = state.expenses.filter(e => e.id !== expId);
+      if (!isDemoMode && supabaseClient) {
+        try {
+          await supabaseClient.from('expenses').delete().eq('id', expId);
+        } catch (err) {
+          console.error('Delete expense error:', err);
+        }
+      }
+      refreshAllViews();
+    }
+
+    function renderExpensesTable() {
+      document.getElementById('expenses-tbody').innerHTML = state.expenses.map(e => `
+        <tr class="hover:bg-slate-900/40">
+          <td class="py-3 font-bold text-white">${e.title}</td>
+          <td class="py-3 text-xs text-slate-400">${e.category}</td>
+          <td class="py-3 text-xs font-mono text-slate-300">${e.expense_date}</td>
+          <td class="py-3 font-bold text-rose-400">${Number(e.amount).toLocaleString('ar-EG')} ج.م</td>
+          <td class="py-3">
+            <button onclick="deleteExpense('${e.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold">حذف</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function exportFinancialSummaryCsv() {
+      const subRevenue = state.members.reduce((sum, m) => sum + Number(m.sub?.paid_amount || 0), 0);
+      const posRevenue = state.sales.reduce((sum, s) => sum + Number(s.total_amount || 0), 0);
+      const cogsTotal = state.sales.reduce((sum, s) => sum + Number(s.cogs_amount || 0), 0);
+      const expTotal = state.expenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+      const netProfit = (subRevenue + posRevenue) - cogsTotal - expTotal;
+
+      const rows = [
+        ['البند', 'القيمة (ج.م)'],
+        ['إيرادات الاشتراكات', subRevenue],
+        ['مبيعات نقطة البيع (POS)', posRevenue],
+        ['تكلفة البضاعة المباعة (COGS)', cogsTotal],
+        ['إجمالي المصروفات', expTotal],
+        ['صافي الربح', netProfit]
+      ];
+      const csvContent = 'data:text/csv;charset=utf-8,﻿' + rows.map(r => r.join(',')).join('
+');
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csvContent));
+      link.setAttribute('download', 'gymcontrol-financial-report.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // --- الأعضاء والباقات والدخول ---
     function getEffectiveSubStatus(sub) {
       if (!sub) return 'none';
       if (sub.status === 'frozen' || sub.status === 'cancelled') return sub.status;
@@ -696,143 +1328,85 @@
     async function processCheckIn(code) {
       const cleanCode = code.trim().toUpperCase();
       const member = state.members.find(m => m.member_code.toUpperCase() === cleanCode);
-
       let status = 'denied_expired';
       let reason = 'كود العضوية غير مسجل';
       let memberName = cleanCode;
-      let subDetails = '';
 
       if (member) {
         memberName = member.full_name;
-        const effStatus = getEffectiveSubStatus(member.sub);
-        const remainingDebt = member.sub ? Math.max(0, Number(member.sub.total_amount) - Number(member.sub.paid_amount)) : 0;
-
-        if (!member.sub || effStatus === 'none') {
-          status = 'denied_expired';
+        const eff = getEffectiveSubStatus(member.sub);
+        if (!member.sub || eff === 'none') {
           reason = 'لا يوجد اشتراك مفعل';
-        } else if (effStatus === 'expired') {
-          status = 'denied_expired';
-          reason = `الاشتراك منتهي منذ ${member.sub.end_date}`;
-        } else if (effStatus === 'frozen') {
-          status = 'denied_expired';
-          reason = 'الاشتراك مجمّد حالياً';
+        } else if (eff === 'expired') {
+          reason = `منتهي منذ ${member.sub.end_date}`;
         } else {
           status = 'allowed';
-          reason = remainingDebt > 0 ? `مسموح (متبقي مديونية ${remainingDebt} ج.م)` : 'اشتراك سارٍ ومسدّد';
-          subDetails = `ينتهي في ${member.sub.end_date} • ${member.sub.plan_title}`;
+          const debt = Math.max(0, Number(member.sub.total_amount) - Number(member.sub.paid_amount));
+          reason = debt > 0 ? `مسموح (متبقي ${debt} ج.م)` : 'اشتراك سارٍ';
         }
       }
 
-      const record = {
+      state.checkins.unshift({
         id: 'c-' + Date.now(),
         member_name: memberName,
         member_code: cleanCode,
         checked_in_at: new Date().toISOString(),
         status,
         reason
-      };
-
-      state.checkins.unshift(record);
-
-      if (!isDemoMode && supabaseClient && member) {
-        try {
-          await supabaseClient.from('check_ins').insert([{
-            gym_id: currentGymId || member.gym_id || null,
-            member_id: member.id,
-            status,
-            reason
-          }]);
-        } catch (err) {
-          console.error('Check-in insert error:', err);
-        }
-      }
-
-      const isAllowed = status === 'allowed';
-      const msg = isAllowed
-        ? `✅ مسموح بالدخول: ${memberName} (${cleanCode}) — ${reason}`
-        : `❌ مرفوض الدخول: ${memberName} (${cleanCode}) — ${reason}`;
-
-      const ovBox = document.getElementById('overview-checkin-feedback');
-      ovBox.className = isAllowed
-        ? 'mt-4 p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs text-emerald-300 font-bold text-center'
-        : 'mt-4 p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs text-rose-300 font-bold text-center';
-      ovBox.textContent = msg;
+      });
 
       const gateCard = document.getElementById('gate-result-card');
       const gateTitle = document.getElementById('gate-result-title');
       const gateDesc = document.getElementById('gate-result-desc');
-      gateCard.className = isAllowed
+      const ok = status === 'allowed';
+      gateCard.className = ok
         ? 'p-5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-center space-y-1'
         : 'p-5 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-center space-y-1';
-      gateTitle.className = isAllowed ? 'text-lg font-extrabold text-emerald-300' : 'text-lg font-extrabold text-rose-300';
-      gateTitle.textContent = isAllowed ? `✅ دخول مسموح — ${memberName}` : `❌ دخول مرفوض — ${memberName}`;
-      gateDesc.textContent = `${reason}${subDetails ? ' | ' + subDetails : ''}`;
+      gateTitle.className = ok ? 'text-lg font-extrabold text-emerald-300' : 'text-lg font-extrabold text-rose-300';
+      gateTitle.textContent = ok ? `✅ دخول مسموح — ${memberName}` : `❌ دخول مرفوض — ${memberName}`;
+      gateDesc.textContent = reason;
 
       refreshAllViews();
     }
 
     function renderCheckins() {
-      const formatTime = iso => {
-        try {
-          return new Date(iso).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-        } catch {
-          return 'الآن';
-        }
+      const fmt = iso => {
+        try { return new Date(iso).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }); }
+        catch { return 'الآن'; }
       };
-
-      const badgeHtml = st => st === 'allowed'
-        ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">مسموح</span>'
-        : '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20">مرفوض</span>';
-
-      document.getElementById('recent-checkins-tbody').innerHTML = state.checkins.slice(0, 6).map(c => `
-        <tr class="hover:bg-slate-900/40">
-          <td class="py-3 font-bold text-white">${c.member_name}</td>
-          <td class="py-3 font-mono text-xs text-slate-400">${c.member_code}</td>
-          <td class="py-3 text-xs text-slate-400">${formatTime(c.checked_in_at)}</td>
-          <td class="py-3">${badgeHtml(c.status)}</td>
-        </tr>
-      `).join('');
-
       document.getElementById('full-checkins-tbody').innerHTML = state.checkins.map(c => `
         <tr class="hover:bg-slate-900/40">
           <td class="py-3 font-bold text-white">${c.member_name}</td>
           <td class="py-3 font-mono text-xs text-slate-400">${c.member_code}</td>
-          <td class="py-3 text-xs text-slate-400">${formatTime(c.checked_in_at)}</td>
-          <td class="py-3">${badgeHtml(c.status)}</td>
-          <td class="py-3 text-xs text-slate-300">${c.reason || '-'}</td>
+          <td class="py-3 text-xs text-slate-400">${fmt(c.checked_in_at)}</td>
+          <td class="py-3">${c.status === 'allowed'
+            ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-400">مسموح</span>'
+            : '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/10 text-rose-400">مرفوض</span>'}</td>
+          <td class="py-3 text-xs text-slate-300">${c.reason}</td>
         </tr>
       `).join('');
     }
 
     function renderMembersTable() {
       const q = (document.getElementById('member-search-input')?.value || '').trim().toLowerCase();
-      const filtered = state.members.filter(m =>
-        !q ||
-        m.full_name.toLowerCase().includes(q) ||
-        m.member_code.toLowerCase().includes(q) ||
-        (m.phone || '').includes(q)
-      );
-
+      const filtered = state.members.filter(m => !q || m.full_name.toLowerCase().includes(q) || m.member_code.toLowerCase().includes(q));
       document.getElementById('members-tbody').innerHTML = filtered.map(m => {
         const eff = getEffectiveSubStatus(m.sub);
         const debt = m.sub ? Math.max(0, Number(m.sub.total_amount) - Number(m.sub.paid_amount)) : 0;
-        const statusBadge = eff === 'active'
+        const badge = eff === 'active'
           ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-400">نشط</span>'
-          : eff === 'expired'
-          ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/10 text-rose-400">منتهي</span>'
-          : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-700 text-slate-300">بدون اشتراك</span>';
-
+          : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/10 text-rose-400">منتهي</span>';
         return `
           <tr class="hover:bg-slate-900/40">
-            <td class="py-3.5 font-mono text-xs text-emerald-400 font-bold">${m.member_code}</td>
-            <td class="py-3.5 font-bold text-white">${m.full_name}</td>
-            <td class="py-3.5 text-xs text-slate-300 font-mono">${m.phone}</td>
-            <td class="py-3.5 text-xs">${m.sub?.plan_title || '-'} ${statusBadge}</td>
-            <td class="py-3.5 text-xs text-slate-300 font-mono">${m.sub?.end_date || '-'}</td>
-            <td class="py-3.5 text-xs font-bold ${debt > 0 ? 'text-amber-400' : 'text-slate-400'}">${debt > 0 ? debt + ' ج.م' : 'خالص'}</td>
-            <td class="py-3.5 flex items-center gap-1.5">
-              <button onclick="openQrModal('${m.member_code}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold">QR</button>
-              <button onclick="renewMemberSub('${m.id}')" class="px-2.5 py-1 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 text-xs font-bold">تجديد 30 يوم</button>
+            <td class="py-3 font-mono text-xs text-emerald-400 font-bold">${m.member_code}</td>
+            <td class="py-3 font-bold text-white">${m.full_name}</td>
+            <td class="py-3 text-xs text-slate-300 font-mono">${m.phone}</td>
+            <td class="py-3 text-xs">${m.sub?.plan_title || '-'} ${badge}</td>
+            <td class="py-3 text-xs text-slate-300 font-mono">${m.sub?.end_date || '-'}</td>
+            <td class="py-3 text-xs font-bold ${debt > 0 ? 'text-amber-400' : 'text-slate-400'}">${debt > 0 ? debt + ' ج.م' : 'خالص'}</td>
+            <td class="py-3 flex items-center gap-1.5">
+              <button onclick="openQrModal('${m.member_code}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-bold">QR</button>
+              <button onclick="renewMemberSub('${m.id}')" class="px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-300 text-xs font-bold">تجديد 30 يوم</button>
             </td>
           </tr>
         `;
@@ -859,11 +1433,8 @@
     }
 
     function syncPlanPrice() {
-      const sel = document.getElementById('new-member-plan');
-      const opt = sel?.selectedOptions?.[0];
-      if (opt) {
-        document.getElementById('new-member-paid').value = opt.dataset.price || 0;
-      }
+      const opt = document.getElementById('new-member-plan')?.selectedOptions?.[0];
+      if (opt) document.getElementById('new-member-paid').value = opt.dataset.price || 0;
     }
 
     async function handleCreateMemberWithSub(e) {
@@ -888,40 +1459,23 @@
         full_name: name,
         phone,
         gender,
-        sub: {
-          plan_title: planTitle,
-          start_date: startDate,
-          end_date: endDate,
-          total_amount: price,
-          paid_amount: paid,
-          status: 'active'
-        }
+        sub: { plan_title: planTitle, start_date: startDate, end_date: endDate, total_amount: price, paid_amount: paid, status: 'active' }
       };
 
       state.members.unshift(newMember);
 
       if (!isDemoMode && supabaseClient) {
         try {
-          const { data: insertedMember, error: mErr } = await supabaseClient
-            .from('members')
-            .insert([{ gym_id: currentGymId, member_code: code, full_name: name, phone, gender }])
-            .select()
-            .single();
-          if (!mErr && insertedMember) {
-            newMember.id = insertedMember.id;
+          const { data: ins } = await supabaseClient.from('members').insert([{ gym_id: currentGymId, member_code: code, full_name: name, phone, gender }]).select().single();
+          if (ins) {
+            newMember.id = ins.id;
             await supabaseClient.from('subscriptions').insert([{
-              gym_id: currentGymId,
-              member_id: insertedMember.id,
-              plan_id: planOpt.value.startsWith('plan-') ? null : planOpt.value,
-              start_date: startDate,
-              end_date: endDate,
-              total_amount: price,
-              paid_amount: paid,
-              status: 'active'
+              gym_id: currentGymId, member_id: ins.id, plan_id: planOpt.value.startsWith('plan-') ? null : planOpt.value,
+              start_date: startDate, end_date: endDate, total_amount: price, paid_amount: paid, status: 'active'
             }]);
           }
         } catch (err) {
-          console.error('Save member error:', err);
+          console.error('Create member error:', err);
         }
       }
 
@@ -932,13 +1486,10 @@
     }
 
     async function renewMemberSub(memberId) {
-      const m = state.members.find(item => item.id === memberId);
+      const m = state.members.find(x => x.id === memberId);
       if (!m) return;
-      const baseDate = (m.sub && m.sub.end_date && m.sub.end_date > new Date().toISOString().split('T')[0])
-        ? new Date(m.sub.end_date)
-        : new Date();
-      const newEnd = new Date(baseDate.getTime() + 30 * 86400000).toISOString().split('T')[0];
-
+      const base = (m.sub?.end_date && m.sub.end_date > new Date().toISOString().split('T')[0]) ? new Date(m.sub.end_date) : new Date();
+      const newEnd = new Date(base.getTime() + 30 * 86400000).toISOString().split('T')[0];
       if (!m.sub) {
         m.sub = { plan_title: 'تجديد 30 يوم', start_date: new Date().toISOString().split('T')[0], end_date: newEnd, total_amount: 600, paid_amount: 600, status: 'active' };
       } else {
@@ -947,41 +1498,19 @@
         m.sub.paid_amount = Number(m.sub.paid_amount || 0) + 600;
         m.sub.total_amount = Math.max(Number(m.sub.total_amount || 0), Number(m.sub.paid_amount));
       }
-
-      if (!isDemoMode && supabaseClient && m.sub.id) {
-        try {
-          await supabaseClient.from('subscriptions').update({
-            end_date: newEnd,
-            status: 'active',
-            paid_amount: m.sub.paid_amount
-          }).eq('id', m.sub.id);
-        } catch (err) {
-          console.error('Renew error:', err);
-        }
-      }
-
       refreshAllViews();
     }
 
     function openQrModal(code) {
-      const m = state.members.find(item => item.member_code === code);
+      const m = state.members.find(x => x.member_code === code);
       if (!m) return;
       selectedQrCode = m.member_code;
       document.getElementById('qr-card-name').textContent = m.full_name;
       document.getElementById('qr-card-code').textContent = 'كود العضوية: ' + m.member_code;
-      document.getElementById('qr-card-sub').textContent = m.sub
-        ? `${m.sub.plan_title} — ينتهي ${m.sub.end_date}`
-        : 'لا يوجد اشتراك نشط';
-
+      document.getElementById('qr-card-sub').textContent = m.sub ? `${m.sub.plan_title} — ينتهي ${m.sub.end_date}` : '';
       const container = document.getElementById('qrcode-container');
       container.innerHTML = '';
-      if (window.QRCode) {
-        new QRCode(container, {
-          text: m.member_code,
-          width: 170,
-          height: 170
-        });
-      }
+      if (window.QRCode) new QRCode(container, { text: m.member_code, width: 170, height: 170 });
       document.getElementById('qr-card-modal').classList.remove('hidden');
       lucide.createIcons();
     }
@@ -996,22 +1525,16 @@
     async function handleAddPlan(e) {
       e.preventDefault();
       const title = document.getElementById('plan-title').value.trim();
-      const days = Number(document.getElementById('plan-days').value);
+      const duration_days = Number(document.getElementById('plan-days').value);
       const price = Number(document.getElementById('plan-price').value);
-      if (!title || !days) return;
-
-      const newPlan = { id: 'plan-' + Date.now(), gym_id: currentGymId, title, duration_days: days, price };
+      const newPlan = { id: 'plan-' + Date.now(), gym_id: currentGymId, title, duration_days, price };
       state.plans.unshift(newPlan);
-
       if (!isDemoMode && supabaseClient) {
         try {
-          const { data } = await supabaseClient.from('plans').insert([{ gym_id: currentGymId, title, duration_days: days, price }]).select().single();
+          const { data } = await supabaseClient.from('plans').insert([newPlan]).select().single();
           if (data) newPlan.id = data.id;
-        } catch (err) {
-          console.error('Add plan error:', err);
-        }
+        } catch (err) { console.error(err); }
       }
-
       e.target.reset();
       document.getElementById('plan-days').value = 30;
       populatePlanSelect();
@@ -1031,52 +1554,42 @@
     }
 
     async function startQrScanner() {
-      if (!window.Html5Qrcode) return;
-      if (html5QrScanner) return;
+      if (!window.Html5Qrcode || html5QrScanner) return;
       try {
         html5QrScanner = new Html5Qrcode('qr-reader');
-        await html5QrScanner.start(
-          { facingMode: 'environment' },
-          { fps: 10, qrbox: { width: 200, height: 200 } },
-          async decodedText => {
-            await processCheckIn(decodedText);
-          },
-          () => {}
-        );
+        await html5QrScanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 200, height: 200 } }, async txt => await processCheckIn(txt), () => {});
       } catch (err) {
-        document.getElementById('qr-reader').innerHTML = `<p class="text-rose-400 p-4 text-center">تعذر تشغيل الكاميرا: ${err.message || 'تأكد من صلاحية الكاميرا أو استخدام HTTPS'}</p>`;
+        document.getElementById('qr-reader').innerHTML = `<p class="text-rose-400 p-4 text-center">تعذر تشغيل الكاميرا: ${err.message || 'تأكد من HTTPS'}</p>`;
       }
     }
 
     async function stopQrScanner() {
       if (html5QrScanner) {
-        try {
-          await html5QrScanner.stop();
-          html5QrScanner.clear();
-        } catch {}
+        try { await html5QrScanner.stop(); html5QrScanner.clear(); } catch {}
         html5QrScanner = null;
         document.getElementById('qr-reader').innerHTML = 'تم إيقاف الكاميرا';
       }
     }
 
     function setSection(sec) {
-      ['overview', 'checkin', 'members', 'plans'].forEach(id => {
+      ['overview', 'pos', 'inventory', 'expenses', 'checkin', 'members', 'plans'].forEach(id => {
         document.getElementById('section-' + id).classList.toggle('hidden', id !== sec);
       });
       document.querySelectorAll('.sidebar-link').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.nav === sec);
       });
       const titles = {
-        overview: 'نظرة عامة',
+        overview: 'نظرة عامة والأرباح',
+        pos: 'نقطة البيع (POS)',
+        inventory: 'المخزون والمنتجات',
+        expenses: 'المصروفات والتقارير',
         checkin: 'فحص الدخول و QR',
         members: 'الأعضاء والاشتراكات',
-        plans: 'الباقات والاشتراكات'
+        plans: 'الباقات'
       };
       document.getElementById('page-title').textContent = titles[sec] || 'لوحة التحكم';
       if (sec !== 'checkin') stopQrScanner();
-      if (window.innerWidth < 768) {
-        document.getElementById('sidebar').classList.add('translate-x-full');
-      }
+      if (window.innerWidth < 768) document.getElementById('sidebar').classList.add('translate-x-full');
     }
 
     function toggleSidebar() {
@@ -1085,9 +1598,7 @@
 
     async function handleLogout() {
       await stopQrScanner();
-      if (supabaseClient && !isDemoMode) {
-        await supabaseClient.auth.signOut();
-      }
+      if (supabaseClient && !isDemoMode) await supabaseClient.auth.signOut();
       isDemoMode = false;
       document.getElementById('dashboard-screen').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
