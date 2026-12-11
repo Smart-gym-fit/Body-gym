@@ -136,6 +136,12 @@
                     <button type="button" onclick="setSection('staff')" data-nav="staff" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
             <span>🏋️‍♂️ الموظفون والرواتب والسلف</span>
           </button>
+                    <button type="button" onclick="setSection('permissions')" data-nav="permissions" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
+            <span>🔐 الصلاحيات والأدوار (RBAC)</span>
+          </button>
+          <button type="button" onclick="setSection('whatsapp')" data-nav="whatsapp" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
+            <span>💬 رسائل واتساب الفورية</span>
+          </button>
           <button type="button" onclick="setSection('plans')" data-nav="plans" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
             <span>💳 الباقات</span>
           </button>
@@ -592,10 +598,10 @@
                   <label class="block text-xs text-slate-300 mb-1">الاسم *</label>
                   <input type="text" id="staff-name" required placeholder="مثال: كابتن كريم حسن" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
                 </div>
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-3 gap-2.5">
                   <div>
-                    <label class="block text-xs text-slate-300 mb-1">الدور / الوظيفة</label>
-                    <select id="staff-role" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                    <label class="block text-xs text-slate-300 mb-1">الوظيفة</label>
+                    <select id="staff-role" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
                       <option value="مدرب شخصي (PT)">مدرب شخصي (PT)</option>
                       <option value="مدرب صالة">مدرب صالة</option>
                       <option value="استقبال وحسابات">استقبال وحسابات</option>
@@ -603,8 +609,12 @@
                     </select>
                   </div>
                   <div>
-                    <label class="block text-xs text-slate-300 mb-1">الراتب الشهري (ج.م) *</label>
-                    <input type="number" id="staff-salary" required min="0" step="50" placeholder="4500" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                    <label class="block text-xs text-slate-300 mb-1">الراتب الأساسي *</label>
+                    <input type="number" id="staff-salary" required min="0" step="50" placeholder="4500" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                  </div>
+                  <div>
+                    <label class="block text-xs text-slate-300 mb-1">عمولة / حصة (ج.م)</label>
+                    <input type="number" id="staff-commission" min="0" step="10" value="0" placeholder="500" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
                   </div>
                 </div>
                 <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-sm transition">إضافة للطاقم</button>
@@ -625,6 +635,7 @@
                     <select id="tx-staff-type" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
                       <option value="advance">سلفة نقدية (تخصم من الراتب)</option>
                       <option value="salary_payout">صرف راتب / دفعة</option>
+                      <option value="commission">إضافة / صرف عمولة (PT / مبيعات)</option>
                     </select>
                   </div>
                   <div>
@@ -667,10 +678,11 @@
                   <tr class="border-b border-slate-800 text-xs text-slate-400">
                     <th class="pb-3">الاسم</th>
                     <th class="pb-3">الوظيفة</th>
-                    <th class="pb-3">الراتب الشهري</th>
+                    <th class="pb-3">الراتب + العمولات</th>
                     <th class="pb-3">السلف</th>
                     <th class="pb-3">المصروف</th>
                     <th class="pb-3">الصافي المتبقي</th>
+                    <th class="pb-3">تحديد العمولة</th>
                   </tr>
                 </thead>
                 <tbody id="staff-tbody" class="divide-y divide-slate-800/60 text-sm"></tbody>
@@ -694,6 +706,101 @@
                 </thead>
                 <tbody id="ledger-tbody" class="divide-y divide-slate-800/60 text-sm"></tbody>
               </table>
+            </div>
+          </div>
+        </section>
+
+        
+        <!-- 9. لوحة تحكم الصلاحيات والأدوار (RBAC) -->
+        <section id="section-permissions" class="hidden space-y-6">
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+              <div>
+                <h3 class="font-bold text-white text-base">🔐 مصفوفة صلاحيات الوظائف والأدوار</h3>
+                <p class="text-xs text-slate-400 mt-0.5">تحكم في صلاحيات الوصول لكل دور وظيفي وتطبيقها فوراً على قائمة التنقل.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="text-xs text-slate-300">محاكاة الدور النشط:</label>
+                <select id="active-role-simulator" onchange="applyRolePermissions()" class="bg-slate-900 border border-emerald-500/40 rounded-xl px-3.5 py-2 text-xs font-bold text-emerald-300">
+                  <option value="مدير عام">مدير عام (كامل الصلاحيات)</option>
+                  <option value="مدرب شخصي (PT)">مدرب شخصي (PT)</option>
+                  <option value="استقبال وحسابات">استقبال وحسابات</option>
+                  <option value="إدارة وتشغيل">إدارة وتشغيل</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-800 text-xs text-slate-400">
+                    <th class="pb-3">القسم / الصلاحية</th>
+                    <th class="pb-3 text-center">مدير عام</th>
+                    <th class="pb-3 text-center">مدرب شخصي (PT)</th>
+                    <th class="pb-3 text-center">استقبال وحسابات</th>
+                    <th class="pb-3 text-center">إدارة وتشغيل</th>
+                  </tr>
+                </thead>
+                <tbody id="rbac-matrix-tbody" class="divide-y divide-slate-800/60 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. مركز رسائل واتساب الفورية -->
+        <section id="section-whatsapp" class="hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="glass-card rounded-2xl p-6 space-y-3">
+              <h3 class="font-bold text-white mb-2">💬 إرسال رسالة واتساب (عملاء / مدربين / موظفين)</h3>
+              <div>
+                <label class="block text-xs text-slate-300 mb-1">الفئة المستهدفة</label>
+                <select id="wa-audience-type" onchange="populateWaRecipients()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                  <option value="members">العملاء والمشتركون</option>
+                  <option value="staff">المدربون والموظفون</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-slate-300 mb-1">اختر المستلم</label>
+                <select id="wa-recipient-select" onchange="applyWaTemplate()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white"></select>
+              </div>
+              <div>
+                <label class="block text-xs text-slate-300 mb-1">قالب جاهز</label>
+                <select id="wa-template-select" onchange="applyWaTemplate()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                  <option value="reminder">تذكير بموعد / تجديد اشتراك</option>
+                  <option value="salary_advance">إشعار راتب / سلفة / عمولة</option>
+                  <option value="pt_schedule">تأكيد حصة تدريب شخصي (PT)</option>
+                  <option value="custom">رسالة مخصصة</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-slate-300 mb-1">نص الرسالة</label>
+                <textarea id="wa-message-body" rows="4" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white"></textarea>
+              </div>
+              <div class="flex gap-2 pt-1">
+                <button type="button" onclick="launchWhatsAppDirect()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs transition">
+                  فتح واتساب وإرسال
+                </button>
+                <button type="button" onclick="logWhatsAppOnly()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition">
+                  حفظ بالسجل
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-2 glass-card rounded-2xl p-6">
+              <h3 class="font-bold text-white mb-4">سجل رسائل واتساب الصادرة</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-800 text-xs text-slate-400">
+                      <th class="pb-3">الفئة</th>
+                      <th class="pb-3">المستلم</th>
+                      <th class="pb-3">الرسالة</th>
+                      <th class="pb-3">الوقت</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wa-logs-tbody" class="divide-y divide-slate-800/60 text-sm"></tbody>
+                </table>
+              </div>
             </div>
           </div>
         </section>
@@ -1070,8 +1177,9 @@
       const name = document.getElementById('staff-name').value.trim();
       const role = document.getElementById('staff-role').value;
       const base_salary = Number(document.getElementById('staff-salary').value || 0);
+      const commission = Number(document.getElementById('staff-commission')?.value || 0);
       if (!name) return;
-      state.staff.unshift({ id: 'st-' + Date.now(), name, role, base_salary, advances: 0, paid_out: 0 });
+      state.staff.unshift({ id: 'st-' + Date.now(), name, role, base_salary, commission, advances: 0, paid_out: 0 });
       e.target.reset();
       refreshAllViews();
     }
@@ -1089,6 +1197,9 @@
         person.advances = Number(person.advances || 0) + amount;
         state.ledger.unshift({ id: 'lg-' + Date.now(), kind: 'سلفة موظف', party: person.name, amount, note, date: new Date().toISOString().split('T')[0] });
         state.expenses.unshift({ id: 'e-' + Date.now(), title: `سلفة: ${person.name} (${note})`, category: 'رواتب ومدربين', amount, expense_date: new Date().toISOString().split('T')[0] });
+      } else if (type === 'commission') {
+        person.commission = Number(person.commission || 0) + amount;
+        state.ledger.unshift({ id: 'lg-' + Date.now(), kind: 'عمولة مستحقة', party: person.name, amount, note, date: new Date().toISOString().split('T')[0] });
       } else {
         person.paid_out = Number(person.paid_out || 0) + amount;
         state.ledger.unshift({ id: 'lg-' + Date.now(), kind: 'صرف راتب', party: person.name, amount, note, date: new Date().toISOString().split('T')[0] });
@@ -1111,7 +1222,7 @@
 
     function renderStaffAndLedger() {
       populateStaffSelects();
-      const totalSal = (state.staff || []).reduce((sum, s) => sum + Number(s.base_salary || 0), 0);
+      const totalSal = (state.staff || []).reduce((sum, s) => sum + Number(s.base_salary || 0) + Number(s.commission || 0), 0);
       const totalAdv = (state.staff || []).reduce((sum, s) => sum + Number(s.advances || 0), 0);
       const totalPaid = (state.staff || []).reduce((sum, s) => sum + Number(s.paid_out || 0), 0);
       const netPay = Math.max(0, totalSal - totalAdv - totalPaid);
@@ -1129,15 +1240,19 @@
       const tbody = document.getElementById('staff-tbody');
       if (tbody) {
         tbody.innerHTML = (state.staff || []).map(s => {
-          const rem = Math.max(0, Number(s.base_salary || 0) - Number(s.advances || 0) - Number(s.paid_out || 0));
+          const grossPay = Number(s.base_salary || 0) + Number(s.commission || 0);
+          const rem = Math.max(0, grossPay - Number(s.advances || 0) - Number(s.paid_out || 0));
           return `
             <tr class="hover:bg-slate-900/40">
               <td class="py-3 font-bold text-white">${s.name}</td>
               <td class="py-3 text-xs text-slate-400">${s.role}</td>
-              <td class="py-3 font-bold text-slate-200">${Number(s.base_salary || 0).toLocaleString('ar-EG')} ج.م</td>
+              <td class="py-3 font-bold text-slate-200">${grossPay.toLocaleString('ar-EG')} ج.م <span class="block text-[10px] text-emerald-400">عمولة: ${Number(s.commission || 0).toLocaleString('ar-EG')}</span></td>
               <td class="py-3 font-bold text-amber-400">${Number(s.advances || 0).toLocaleString('ar-EG')} ج.م</td>
               <td class="py-3 font-bold text-rose-400">${Number(s.paid_out || 0).toLocaleString('ar-EG')} ج.م</td>
               <td class="py-3 font-extrabold text-emerald-400">${rem.toLocaleString('ar-EG')} ج.م</td>
+              <td class="py-3">
+                <button type="button" onclick="editStaffCommission('${s.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold">تعديل العمولة</button>
+              </td>
             </tr>
           `;
         }).join('');
@@ -1155,6 +1270,154 @@
           </tr>
         `).join('');
       }
+    }
+
+    
+    if (!state.waLogs) {
+      state.waLogs = [
+        { id: 'wa-1', audience: 'مدربون وموظفون', recipient: 'كابتن كريم حسن', message: 'تم تسجيل سلفة بقيمة 1,000 ج.م على حسابكم الشهري.', time: 'اليوم' }
+      ];
+    }
+
+    const RBAC_MODULES = [
+      { key: 'overview', label: 'نظرة عامة والأرباح' },
+      { key: 'pos', label: 'نقطة البيع (POS)' },
+      { key: 'inventory', label: 'المخزون والمنتجات' },
+      { key: 'expenses', label: 'المصروفات والتقارير' },
+      { key: 'checkin', label: 'فحص الدخول و QR' },
+      { key: 'members', label: 'الأعضاء والاشتراكات' },
+      { key: 'staff', label: 'الموظفون والرواتب والسلف والعمولات' },
+      { key: 'permissions', label: 'لوحة تحكم الصلاحيات' },
+      { key: 'whatsapp', label: 'رسائل واتساب' },
+      { key: 'plans', label: 'الباقات' }
+    ];
+
+    const ROLES_LIST = ['مدير عام', 'مدرب شخصي (PT)', 'استقبال وحسابات', 'إدارة وتشغيل'];
+
+    if (!state.rolePermissions) {
+      state.rolePermissions = {
+        'مدير عام': ['overview', 'pos', 'inventory', 'expenses', 'checkin', 'members', 'staff', 'permissions', 'whatsapp', 'plans'],
+        'مدرب شخصي (PT)': ['overview', 'checkin', 'members', 'staff', 'whatsapp'],
+        'استقبال وحسابات': ['overview', 'pos', 'checkin', 'members', 'staff', 'whatsapp'],
+        'إدارة وتشغيل': ['overview', 'pos', 'inventory', 'expenses', 'checkin', 'members', 'staff', 'whatsapp', 'plans']
+      };
+    }
+
+    function renderRbacMatrix() {
+      const tbody = document.getElementById('rbac-matrix-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = RBAC_MODULES.map(mod => {
+        const cells = ROLES_LIST.map(role => {
+          const checked = (state.rolePermissions[role] || []).includes(mod.key);
+          return `<td class="py-3 text-center"><input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRolePermission('${role}', '${mod.key}', this.checked)" class="w-4 h-4 accent-emerald-500 rounded cursor-pointer"></td>`;
+        }).join('');
+        return `<tr class="hover:bg-slate-900/40"><td class="py-3 font-bold text-white text-xs">${mod.label}</td>${cells}</tr>`;
+      }).join('');
+      applyRolePermissions();
+    }
+
+    function toggleRolePermission(role, modKey, allowed) {
+      const list = new Set(state.rolePermissions[role] || []);
+      if (allowed) list.add(modKey);
+      else list.delete(modKey);
+      state.rolePermissions[role] = Array.from(list);
+      applyRolePermissions();
+    }
+
+    function applyRolePermissions() {
+      const activeRole = document.getElementById('active-role-simulator')?.value || 'مدير عام';
+      const allowedSet = new Set(state.rolePermissions[activeRole] || []);
+      document.querySelectorAll('.sidebar-link[data-nav]').forEach(btn => {
+        const navKey = btn.dataset.nav;
+        btn.classList.toggle('hidden', !allowedSet.has(navKey));
+      });
+    }
+
+    function populateWaRecipients() {
+      const type = document.getElementById('wa-audience-type')?.value || 'members';
+      const sel = document.getElementById('wa-recipient-select');
+      if (!sel) return;
+      if (type === 'members') {
+        sel.innerHTML = state.members.map(m => `<option value="${m.phone}" data-name="${m.full_name}">${m.full_name} (${m.phone})</option>`).join('');
+      } else {
+        sel.innerHTML = (state.staff || []).map(s => `<option value="01000000000" data-name="${s.name}">${s.name} — ${s.role}</option>`).join('');
+      }
+      applyWaTemplate();
+    }
+
+    function applyWaTemplate() {
+      const tpl = document.getElementById('wa-template-select')?.value || 'reminder';
+      const opt = document.getElementById('wa-recipient-select')?.selectedOptions?.[0];
+      const name = (opt && opt.dataset.name) || 'عميلنا العزيز';
+      const body = document.getElementById('wa-message-body');
+      if (!body) return;
+      if (tpl === 'reminder') {
+        body.value = `مرحباً ${name}، نذكركم بمتابعة اشتراككم في الصالة الرياضية ويسعدنا تواجدكم اليوم.`;
+      } else if (tpl === 'salary_advance') {
+        body.value = `مرحباً ${name}، تم تحديث كشف الراتب والسلف والعمولات الخاص بكم في النظام المالي.`;
+      } else if (tpl === 'pt_schedule') {
+        body.value = `مرحباً ${name}، نؤكد موعد حصة التدريب الشخصي (PT) القادمة في الصالة.`;
+      }
+    }
+
+    function logWhatsAppOnly() {
+      const aud = document.getElementById('wa-audience-type')?.value === 'members' ? 'العملاء' : 'المدربون والموظفون';
+      const opt = document.getElementById('wa-recipient-select')?.selectedOptions?.[0];
+      const recName = (opt && opt.dataset.name) || 'مستلم';
+      const msg = (document.getElementById('wa-message-body')?.value || '').trim();
+      if (!msg) return;
+      state.waLogs.unshift({
+        id: 'wa-' + Date.now(),
+        audience: aud,
+        recipient: recName,
+        message: msg,
+        time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+      });
+      renderWaLogs();
+    }
+
+    function launchWhatsAppDirect() {
+      const phoneRaw = (document.getElementById('wa-recipient-select')?.value || '').replace(/[^0-9]/g, '');
+      const msg = (document.getElementById('wa-message-body')?.value || '').trim();
+      if (!msg) return;
+      logWhatsAppOnly();
+      const egPhone = phoneRaw.startsWith('20') ? phoneRaw : ('20' + phoneRaw.replace(/^0+/, ''));
+      const url = `https://wa.me/${egPhone}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function renderWaLogs() {
+      const tbody = document.getElementById('wa-logs-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = (state.waLogs || []).map(w => `
+        <tr class="hover:bg-slate-900/40">
+          <td class="py-3 text-xs font-bold text-emerald-300">${w.audience}</td>
+          <td class="py-3 font-bold text-white text-xs">${w.recipient}</td>
+          <td class="py-3 text-xs text-slate-300">${w.message}</td>
+          <td class="py-3 text-xs text-slate-400">${w.time}</td>
+        </tr>
+      `).join('');
+    }
+
+    
+    function editStaffCommission(staffId) {
+      const person = (state.staff || []).find(s => s.id === staffId);
+      if (!person) return;
+      const currentVal = Number(person.commission || 0);
+      const input = prompt(`حدد قيمة العمولة (ج.م) للمدرب / الموظف: ${person.name}`, String(currentVal));
+      if (input === null) return;
+      const nextComm = Number(input);
+      if (Number.isNaN(nextComm) || nextComm < 0) return;
+      person.commission = nextComm;
+      state.ledger.unshift({
+        id: 'lg-' + Date.now(),
+        kind: 'تحديد عمولة',
+        party: person.name,
+        amount: nextComm,
+        note: `تحديد قيمة العمولة يدوياً إلى ${nextComm.toLocaleString('ar-EG')} ج.م`,
+        date: new Date().toISOString().split('T')[0]
+      });
+      refreshAllViews();
     }
 
     function resetDemoData() {
@@ -1313,6 +1576,9 @@
       renderPlansGrid();
       populatePosMemberSelect();
       renderStaffAndLedger();
+      renderRbacMatrix();
+      populateWaRecipients();
+      renderWaLogs();
       updateSprint4Indicators();
       runIconsSafe();
     }
@@ -1913,7 +2179,7 @@
     }
 
     function setSection(sec) {
-      ['overview', 'pos', 'inventory', 'expenses', 'checkin', 'members', 'staff', 'plans'].forEach(id => {
+      ['overview', 'pos', 'inventory', 'expenses', 'checkin', 'members', 'staff', 'permissions', 'whatsapp', 'plans'].forEach(id => {
         const el = document.getElementById('section-' + id);
         if (el) el.classList.toggle('hidden', id !== sec);
       });
@@ -1927,7 +2193,9 @@
         expenses: 'المصروفات والتقارير',
         checkin: 'فحص الدخول و QR',
         members: 'الأعضاء والاشتراكات',
-        staff: 'المدربون والموظفون والرواتب والسلف',
+        staff: 'المدربون والموظفون والرواتب والسلف والعمولات',
+        permissions: 'لوحة تحكم الصلاحيات والأدوار',
+        whatsapp: 'مركز رسائل واتساب الفورية',
         plans: 'الباقات'
       };
       document.getElementById('page-title').textContent = titles[sec] || 'لوحة التحكم';
