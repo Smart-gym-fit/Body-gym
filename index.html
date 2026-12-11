@@ -19,7 +19,7 @@
       color: #f8fafc;
     }
     .glass-card {
-      background: rgba(17, 24, 39, 0.78);
+      background: rgba(17, 24, 39, 0.82);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -44,16 +44,16 @@
 
     <div class="w-full max-w-md glass-card rounded-2xl p-8 shadow-2xl relative z-10">
       <div class="flex flex-col items-center text-center mb-8">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/20 mb-4">
-          <i data-lucide="dumbbell" class="w-8 h-8 text-white"></i>
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/20 mb-4 text-white font-extrabold text-xl">
+          🏋️
         </div>
         <h1 class="text-2xl font-extrabold tracking-tight text-white">GymControl <span class="text-emerald-400">Pro</span></h1>
         <p class="text-slate-400 text-sm mt-1">السباق الثالث: نقطة البيع، المخزون، المصروفات والأرباح</p>
       </div>
 
       <div class="grid grid-cols-2 bg-slate-900/90 p-1 rounded-xl mb-6 border border-slate-800">
-        <button id="tab-login" onclick="switchAuthTab('login')" class="py-2 text-sm font-bold rounded-lg bg-emerald-600 text-white transition">تسجيل الدخول</button>
-        <button id="tab-signup" onclick="switchAuthTab('signup')" class="py-2 text-sm font-bold rounded-lg text-slate-400 hover:text-white transition">تسجيل صالة جديدة</button>
+        <button type="button" id="tab-login" onclick="switchAuthTab('login')" class="py-2 text-sm font-bold rounded-lg bg-emerald-600 text-white transition">تسجيل الدخول</button>
+        <button type="button" id="tab-signup" onclick="switchAuthTab('signup')" class="py-2 text-sm font-bold rounded-lg text-slate-400 hover:text-white transition">تسجيل صالة جديدة</button>
       </div>
 
       <div id="auth-alert" class="hidden mb-4 p-3 rounded-xl text-sm font-semibold"></div>
@@ -76,14 +76,14 @@
 
         <button type="submit" id="auth-submit-btn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2">
           <span>دخول إلى لوحة التحكم</span>
-          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>←</span>
         </button>
       </form>
 
       <div class="mt-6 pt-5 border-t border-slate-800/80 text-center">
-        <button onclick="enterDemoMode()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 text-xs font-bold border border-slate-700 transition flex items-center justify-center gap-2">
-          <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
-          <span>معاينة فورية (وضع تجريبي محلي + Supabase جاهز)</span>
+        <button type="button" id="demo-btn" onclick="enterDemoMode()" class="w-full py-3 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-xs font-extrabold border border-amber-500/30 transition flex items-center justify-center gap-2">
+          <span>⚡</span>
+          <span>معاينة فورية (وضع تجريبي يعمل فوراً بدون انتظار)</span>
         </button>
       </div>
     </div>
@@ -98,14 +98,10 @@
       <div>
         <div class="h-16 flex items-center justify-between px-6 border-b border-slate-800/80">
           <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center">
-              <i data-lucide="dumbbell" class="w-5 h-5 text-white"></i>
-            </div>
+            <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center font-bold text-white">G</div>
             <span class="font-extrabold text-lg text-white">GymControl</span>
           </div>
-          <button onclick="toggleSidebar()" class="md:hidden text-slate-400 hover:text-white">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
+          <button type="button" onclick="toggleSidebar()" class="md:hidden text-slate-400 hover:text-white">✕</button>
         </div>
 
         <div class="p-4">
@@ -119,40 +115,35 @@
         </div>
 
         <nav class="px-3 space-y-1 mt-2">
-          <button onclick="setSection('overview')" data-nav="overview" class="sidebar-link active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
-            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-            <span>نظرة عامة والأرباح</span>
+          <button type="button" onclick="setSection('overview')" data-nav="overview" class="sidebar-link active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
+            <span>📊 نظرة عامة والأرباح</span>
           </button>
-          <button onclick="setSection('pos')" data-nav="pos" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
-            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
-            <span>نقطة البيع (POS)</span>
+          <button type="button" onclick="setSection('pos')" data-nav="pos" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
+            <span>🛒 نقطة البيع (POS)</span>
           </button>
-          <button onclick="setSection('inventory')" data-nav="inventory" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
-            <i data-lucide="package" class="w-4 h-4"></i>
-            <span>المخزون والمنتجات</span>
+          <button type="button" onclick="setSection('inventory')" data-nav="inventory" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
+            <span>📦 المخزون والمنتجات</span>
           </button>
-          <button onclick="setSection('expenses')" data-nav="expenses" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
-            <i data-lucide="receipt" class="w-4 h-4"></i>
-            <span>المصروفات والتقارير</span>
+          <button type="button" onclick="setSection('expenses')" data-nav="expenses" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
+            <span>🧾 المصروفات والتقارير</span>
           </button>
-          <button onclick="setSection('checkin')" data-nav="checkin" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
-            <i data-lucide="scan-line" class="w-4 h-4"></i>
-            <span>فحص الدخول و QR</span>
+          <button type="button" onclick="setSection('checkin')" data-nav="checkin" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
+            <span>📷 فحص الدخول و QR</span>
           </button>
-          <button onclick="setSection('members')" data-nav="members" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
-            <i data-lucide="users" class="w-4 h-4"></i>
-            <span>الأعضاء والاشتراكات</span>
+          <button type="button" onclick="setSection('members')" data-nav="members" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
+            <span>👥 الأعضاء والاشتراكات</span>
           </button>
-          <button onclick="setSection('plans')" data-nav="plans" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
-            <i data-lucide="credit-card" class="w-4 h-4"></i>
-            <span>الباقات</span>
+          <button type="button" onclick="setSection('plans')" data-nav="plans" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
+            <span>💳 الباقات</span>
           </button>
         </nav>
       </div>
 
-      <div class="p-4 border-t border-slate-800/80">
-        <button onclick="handleLogout()" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-sm font-bold transition">
-          <i data-lucide="log-out" class="w-4 h-4"></i>
+      <div class="p-4 border-t border-slate-800/80 space-y-2">
+        <button type="button" onclick="resetDemoData()" class="w-full py-2 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 text-xs font-bold transition">
+          إعادة ضبط البيانات التجريبية
+        </button>
+        <button type="button" onclick="handleLogout()" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-sm font-bold transition">
           <span>تسجيل الخروج</span>
         </button>
       </div>
@@ -162,20 +153,16 @@
 
       <header class="h-16 bg-slate-950/60 backdrop-blur-md border-b border-slate-800/80 px-6 flex items-center justify-between sticky top-0 z-30">
         <div class="flex items-center gap-3">
-          <button onclick="toggleSidebar()" class="md:hidden p-2 rounded-lg bg-slate-900 text-slate-300">
-            <i data-lucide="menu" class="w-5 h-5"></i>
-          </button>
+          <button type="button" onclick="toggleSidebar()" class="md:hidden p-2 rounded-lg bg-slate-900 text-slate-300 font-bold">☰</button>
           <h2 id="page-title" class="text-lg font-bold text-white">نظرة عامة والأرباح</h2>
         </div>
 
         <div class="flex items-center gap-2.5">
-          <button onclick="setSection('pos')" class="bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 border border-slate-700 transition">
-            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">نقطة بيع</span>
+          <button type="button" onclick="setSection('pos')" class="bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 border border-slate-700 transition">
+            <span>🛒 نقطة بيع</span>
           </button>
-          <button onclick="openAddMemberModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl flex items-center gap-1.5 shadow-lg shadow-emerald-600/20 transition">
-            <i data-lucide="user-plus" class="w-4 h-4"></i>
-            <span>إضافة مشترك</span>
+          <button type="button" onclick="openAddMemberModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl flex items-center gap-1.5 shadow-lg shadow-emerald-600/20 transition">
+            <span>+ إضافة مشترك</span>
           </button>
         </div>
       </header>
@@ -187,7 +174,7 @@
           <div class="glass-card rounded-2xl p-5">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-semibold text-slate-400">إجمالي الإيرادات (اشتراكات + POS)</span>
-              <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
+              <span class="text-emerald-400 text-xs font-bold">↗</span>
             </div>
             <h3 id="stat-total-revenue" class="text-2xl font-extrabold text-white">0 ج.م</h3>
             <p id="stat-revenue-breakdown" class="text-[11px] text-slate-400 mt-1">اشتراكات: 0 • مبيعات: 0</p>
@@ -196,7 +183,7 @@
           <div class="glass-card rounded-2xl p-5">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-semibold text-slate-400">إجمالي المصروفات</span>
-              <i data-lucide="trending-down" class="w-4 h-4 text-rose-400"></i>
+              <span class="text-rose-400 text-xs font-bold">↘</span>
             </div>
             <h3 id="stat-total-expenses" class="text-2xl font-extrabold text-rose-400">0 ج.م</h3>
             <p class="text-[11px] text-slate-400 mt-1">تشغيل، صيانة، رواتب، مشتريات</p>
@@ -205,7 +192,7 @@
           <div class="glass-card rounded-2xl p-5">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-semibold text-slate-400">صافي الربح التقديري</span>
-              <i data-lucide="wallet" class="w-4 h-4 text-teal-400"></i>
+              <span class="text-teal-400 text-xs font-bold">💰</span>
             </div>
             <h3 id="stat-net-profit" class="text-2xl font-extrabold text-emerald-400">0 ج.م</h3>
             <p id="stat-profit-margin" class="text-[11px] text-slate-400 mt-1">هامش الربح: 0%</p>
@@ -214,7 +201,7 @@
           <div class="glass-card rounded-2xl p-5">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-semibold text-slate-400">الاشتراكات النشطة / حضور اليوم</span>
-              <i data-lucide="users" class="w-4 h-4 text-blue-400"></i>
+              <span class="text-blue-400 text-xs font-bold">👥</span>
             </div>
             <h3 id="stat-active-subs" class="text-2xl font-extrabold text-white">0</h3>
             <p id="stat-today-checkins" class="text-[11px] text-slate-400 mt-1">حضور اليوم: 0</p>
@@ -226,8 +213,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div class="glass-card rounded-2xl p-6 space-y-4">
               <h3 class="font-bold text-white flex items-center gap-2">
-                <i data-lucide="pie-chart" class="w-5 h-5 text-emerald-400"></i>
-                <span>ملخص الأرباح والتدفقات</span>
+                <span>📈 ملخص الأرباح والتدفقات</span>
               </h3>
               <div class="space-y-3 text-sm">
                 <div class="flex justify-between items-center p-3 rounded-xl bg-slate-900/80 border border-slate-800">
@@ -247,7 +233,7 @@
                   <span id="ov-exp" class="font-bold text-rose-400">0 ج.م</span>
                 </div>
               </div>
-              <button onclick="setSection('expenses')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition">
+              <button type="button" onclick="setSection('expenses')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition">
                 عرض التقرير المالي التفصيلي
               </button>
             </div>
@@ -255,7 +241,7 @@
             <div class="lg:col-span-2 glass-card rounded-2xl p-6">
               <div class="flex items-center justify-between mb-4">
                 <h3 class="font-bold text-white">أحدث عمليات نقطة البيع (POS)</h3>
-                <button onclick="setSection('pos')" class="text-xs text-emerald-400 hover:underline font-semibold">فتح نقطة البيع</button>
+                <button type="button" onclick="setSection('pos')" class="text-xs text-emerald-400 hover:underline font-semibold">فتح نقطة البيع</button>
               </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-right border-collapse">
@@ -278,7 +264,6 @@
         <!-- 2. نقطة البيع (POS) -->
         <section id="section-pos" class="hidden space-y-6">
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- قائمة المنتجات -->
             <div class="lg:col-span-2 glass-card rounded-2xl p-6 space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
@@ -291,15 +276,11 @@
               <div id="pos-products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
             </div>
 
-            <!-- سلة الفاتورة -->
             <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
               <div>
                 <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
-                  <h3 class="font-bold text-white flex items-center gap-2">
-                    <i data-lucide="shopping-bag" class="w-5 h-5 text-emerald-400"></i>
-                    <span>فاتورة البيع الحالية</span>
-                  </h3>
-                  <button onclick="clearCart()" class="text-xs text-rose-400 hover:underline font-bold">تفريغ</button>
+                  <h3 class="font-bold text-white">🛍️ فاتورة البيع الحالية</h3>
+                  <button type="button" onclick="clearCart()" class="text-xs text-rose-400 hover:underline font-bold">تفريغ</button>
                 </div>
 
                 <div id="pos-cart-items" class="space-y-2.5 max-h-64 overflow-y-auto pr-1 text-sm">
@@ -329,7 +310,7 @@
                   <span id="pos-cart-total" class="text-emerald-400">0 ج.م</span>
                 </div>
 
-                <button onclick="checkoutPosCart()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl shadow-lg shadow-emerald-600/20 text-sm transition">
+                <button type="button" onclick="checkoutPosCart()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl shadow-lg shadow-emerald-600/20 text-sm transition">
                   إتمام البيع وإصدار الفاتورة
                 </button>
                 <div id="pos-checkout-alert" class="hidden p-2.5 rounded-xl text-xs font-bold text-center"></div>
@@ -457,7 +438,7 @@
             <div class="lg:col-span-2 glass-card rounded-2xl p-6">
               <div class="flex items-center justify-between mb-4">
                 <h3 class="font-bold text-white">سجل المصروفات التشغيلية</h3>
-                <button onclick="exportFinancialSummaryCsv()" class="bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs font-bold px-3.5 py-2 rounded-xl border border-slate-700 transition">
+                <button type="button" onclick="exportFinancialSummaryCsv()" class="bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs font-bold px-3.5 py-2 rounded-xl border border-slate-700 transition">
                   تصدير ملخص CSV
                 </button>
               </div>
@@ -484,13 +465,10 @@
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="glass-card rounded-2xl p-6 space-y-4">
               <div class="flex items-center justify-between">
-                <h3 class="font-bold text-white flex items-center gap-2">
-                  <i data-lucide="camera" class="w-5 h-5 text-emerald-400"></i>
-                  <span>ماسح كود QR بالكاميرا</span>
-                </h3>
+                <h3 class="font-bold text-white">📷 ماسح كود QR بالكاميرا</h3>
                 <div class="flex gap-2">
-                  <button onclick="startQrScanner()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">تشغيل الكاميرا</button>
-                  <button onclick="stopQrScanner()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg transition">إيقاف</button>
+                  <button type="button" onclick="startQrScanner()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">تشغيل الكاميرا</button>
+                  <button type="button" onclick="stopQrScanner()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg transition">إيقاف</button>
                 </div>
               </div>
               <div id="qr-reader" class="w-full rounded-xl overflow-hidden bg-slate-950 border border-slate-800 min-h-[240px] flex items-center justify-center text-xs text-slate-500">
@@ -540,7 +518,7 @@
               <h3 class="font-bold text-white text-base">قائمة الأعضاء وبطاقات QR</h3>
               <div class="flex items-center gap-2">
                 <input type="text" id="member-search-input" oninput="renderMembersTable()" placeholder="بحث بالاسم أو الكود..." class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white w-56">
-                <button onclick="openAddMemberModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl">+ عضو جديد</button>
+                <button type="button" onclick="openAddMemberModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl">+ عضو جديد</button>
               </div>
             </div>
             <div class="overflow-x-auto">
@@ -601,7 +579,7 @@
     <div class="glass-card rounded-2xl w-full max-w-lg p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <h3 class="font-bold text-white text-base">تسجيل مشترك جديد وتفعيل اشتراك</h3>
-        <button onclick="closeModal('add-member-modal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" onclick="closeModal('add-member-modal')" class="text-slate-400 hover:text-white font-bold">✕</button>
       </div>
       <form onsubmit="handleCreateMemberWithSub(event)" class="space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -650,19 +628,19 @@
     <div class="glass-card rounded-2xl w-full max-w-sm p-6 text-center space-y-4">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold text-emerald-400">بطاقة عضوية QR</span>
-        <button onclick="closeModal('qr-card-modal')" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" onclick="closeModal('qr-card-modal')" class="text-slate-400 hover:text-white font-bold">✕</button>
       </div>
       <div>
         <h3 id="qr-card-name" class="text-lg font-extrabold text-white"></h3>
         <p id="qr-card-code" class="text-xs font-mono text-slate-400"></p>
       </div>
-      <div class="bg-white p-4 rounded-2xl inline-flex items-center justify-center mx-auto">
+      <div class="bg-white p-4 rounded-2xl inline-flex items-center justify-center mx-auto text-slate-900">
         <div id="qrcode-container"></div>
       </div>
       <p id="qr-card-sub" class="text-xs text-slate-300"></p>
       <div class="flex gap-2 pt-1">
-        <button onclick="window.print()" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">طباعة</button>
-        <button onclick="quickTestMemberQr()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">تجربة فحص</button>
+        <button type="button" onclick="window.print()" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">طباعة</button>
+        <button type="button" onclick="quickTestMemberQr()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">تجربة فحص</button>
       </div>
     </div>
   </div>
@@ -672,89 +650,103 @@
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNudHJmbndkYWxhZWxpandtcGt6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NDU1ODIsImV4cCI6MjExMjUyMTU4Mn0.MyX8bn4lrM8hIBX-2bEsdwzSjrIOFN0raLXr2ByUAA4';
 
     let supabaseClient = null;
-    let isDemoMode = false;
+    let isDemoMode = true;
     let authMode = 'login';
     let currentGymId = null;
     let html5QrScanner = null;
     let selectedQrCode = '';
     let cart = [];
 
-    let state = {
-      plans: [
-        { id: 'plan-1', title: 'اشتراك شهري', duration_days: 30, price: 600 },
-        { id: 'plan-2', title: 'اشتراك 3 شهور', duration_days: 90, price: 1500 },
-        { id: 'plan-3', title: 'اشتراك سنوي VIP', duration_days: 365, price: 4800 }
-      ],
-      members: [
-        {
-          id: 'm-1',
-          member_code: 'GYM-101',
-          full_name: 'أحمد محمود',
-          phone: '01012345678',
-          gender: 'male',
-          sub: { plan_title: 'اشتراك 3 شهور', start_date: '2026-11-15', end_date: '2027-02-13', total_amount: 1500, paid_amount: 1500, status: 'active' }
-        },
-        {
-          id: 'm-2',
-          member_code: 'GYM-102',
-          full_name: 'سارة علي',
-          phone: '01198765432',
-          gender: 'female',
-          sub: { plan_title: 'اشتراك شهري', start_date: '2026-10-01', end_date: '2026-10-31', total_amount: 600, paid_amount: 600, status: 'expired' }
-        },
-        {
-          id: 'm-3',
-          member_code: 'GYM-103',
-          full_name: 'محمود سعيد',
-          phone: '01255443322',
-          gender: 'male',
-          sub: { plan_title: 'اشتراك شهري', start_date: '2026-12-01', end_date: '2026-12-31', total_amount: 600, paid_amount: 300, status: 'active' }
-        }
-      ],
-      checkins: [
-        { id: 'c-1', member_name: 'أحمد محمود', member_code: 'GYM-101', checked_in_at: new Date().toISOString(), status: 'allowed', reason: 'اشتراك سارٍ' }
-      ],
-      products: [
-        { id: 'p-1', name: 'مياه معدنية كبيرة', category: 'مشروبات وطاقة', cost_price: 5, sell_price: 10, stock_qty: 45 },
-        { id: 'p-2', name: 'مشروب طاقة باور', category: 'مشروبات وطاقة', cost_price: 22, sell_price: 35, stock_qty: 24 },
-        { id: 'p-3', name: 'سكوب واي بروتين', category: 'مكملات غذائية', cost_price: 35, sell_price: 60, stock_qty: 18 },
-        { id: 'p-4', name: 'قفاز تمرين رياضي', category: 'إكسسوارات رياضية', cost_price: 90, sell_price: 160, stock_qty: 8 }
-      ],
-      sales: [
-        {
-          id: 's-1',
-          invoice_number: 'INV-1001',
-          member_name: 'أحمد محمود',
-          items_summary: 'مياه معدنية كبيرة ×2، مشروب طاقة باور ×1',
-          payment_method: 'cash',
-          total_amount: 55,
-          cogs_amount: 32,
-          created_at: new Date().toISOString()
-        }
-      ],
-      expenses: [
-        { id: 'e-1', title: 'فاتورة كهرباء الصالة', category: 'تشغيل ومرافق', amount: 1450, expense_date: '2026-12-05' },
-        { id: 'e-2', title: 'صيانة جهاز السير الكهربائي', category: 'صيانة وتجهيزات', amount: 650, expense_date: '2026-12-08' }
-      ]
-    };
+    function createInitialState() {
+      return {
+        plans: [
+          { id: 'plan-1', title: 'اشتراك شهري', duration_days: 30, price: 600 },
+          { id: 'plan-2', title: 'اشتراك 3 شهور', duration_days: 90, price: 1500 },
+          { id: 'plan-3', title: 'اشتراك سنوي VIP', duration_days: 365, price: 4800 }
+        ],
+        members: [
+          {
+            id: 'm-1',
+            member_code: 'GYM-101',
+            full_name: 'أحمد محمود',
+            phone: '01012345678',
+            gender: 'male',
+            sub: { plan_title: 'اشتراك 3 شهور', start_date: '2026-11-15', end_date: '2027-02-13', total_amount: 1500, paid_amount: 1500, status: 'active' }
+          },
+          {
+            id: 'm-2',
+            member_code: 'GYM-102',
+            full_name: 'سارة علي',
+            phone: '01198765432',
+            gender: 'female',
+            sub: { plan_title: 'اشتراك شهري', start_date: '2026-10-01', end_date: '2026-10-31', total_amount: 600, paid_amount: 600, status: 'expired' }
+          },
+          {
+            id: 'm-3',
+            member_code: 'GYM-103',
+            full_name: 'محمود سعيد',
+            phone: '01255443322',
+            gender: 'male',
+            sub: { plan_title: 'اشتراك شهري', start_date: '2026-12-01', end_date: '2026-12-31', total_amount: 600, paid_amount: 300, status: 'active' }
+          }
+        ],
+        checkins: [
+          { id: 'c-1', member_name: 'أحمد محمود', member_code: 'GYM-101', checked_in_at: new Date().toISOString(), status: 'allowed', reason: 'اشتراك سارٍ' }
+        ],
+        products: [
+          { id: 'p-1', name: 'مياه معدنية كبيرة', category: 'مشروبات وطاقة', cost_price: 5, sell_price: 10, stock_qty: 45 },
+          { id: 'p-2', name: 'مشروب طاقة باور', category: 'مشروبات وطاقة', cost_price: 22, sell_price: 35, stock_qty: 24 },
+          { id: 'p-3', name: 'سكوب واي بروتين', category: 'مكملات غذائية', cost_price: 35, sell_price: 60, stock_qty: 18 },
+          { id: 'p-4', name: 'قفاز تمرين رياضي', category: 'إكسسوارات رياضية', cost_price: 90, sell_price: 160, stock_qty: 8 }
+        ],
+        sales: [
+          {
+            id: 's-1',
+            invoice_number: 'INV-1001',
+            member_name: 'أحمد محمود',
+            items_summary: 'مياه معدنية كبيرة ×2، مشروب طاقة باور ×1',
+            payment_method: 'cash',
+            total_amount: 55,
+            cogs_amount: 32,
+            created_at: new Date().toISOString()
+          }
+        ],
+        expenses: [
+          { id: 'e-1', title: 'فاتورة كهرباء الصالة', category: 'تشغيل ومرافق', amount: 1450, expense_date: '2026-12-05' },
+          { id: 'e-2', title: 'صيانة جهاز السير الكهربائي', category: 'صيانة وتجهيزات', amount: 650, expense_date: '2026-12-08' }
+        ]
+      };
+    }
 
-    if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
-      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let state = createInitialState();
+
+    function initSupabaseSafe() {
+      try {
+        if (window.supabase && typeof window.supabase.createClient === 'function') {
+          supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+      } catch (e) {
+        supabaseClient = null;
+      }
+    }
+
+    function runIconsSafe() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (e) {}
     }
 
     document.getElementById('exp-date').value = new Date().toISOString().split('T')[0];
-    lucide.createIcons();
+    initSupabaseSafe();
+    runIconsSafe();
 
-    window.addEventListener('DOMContentLoaded', async () => {
-      if (supabaseClient) {
-        try {
-          const { data: { session } } = await supabaseClient.auth.getSession();
-          if (session) await initApp(session.user, false);
-        } catch (err) {
-          console.error('Session error:', err);
-        }
-      }
-    });
+    function resetDemoData() {
+      state = createInitialState();
+      cart = [];
+      refreshAllViews();
+    }
 
     function switchAuthTab(mode) {
       authMode = mode;
@@ -767,14 +759,13 @@
         tabLogin.className = 'py-2 text-sm font-bold rounded-lg bg-emerald-600 text-white transition';
         tabSignup.className = 'py-2 text-sm font-bold rounded-lg text-slate-400 hover:text-white transition';
         gymField.classList.add('hidden');
-        submitBtn.innerHTML = '<span>دخول إلى لوحة التحكم</span><i data-lucide="arrow-left" class="w-4 h-4"></i>';
+        submitBtn.innerHTML = '<span>دخول إلى لوحة التحكم</span><span>←</span>';
       } else {
         tabSignup.className = 'py-2 text-sm font-bold rounded-lg bg-emerald-600 text-white transition';
         tabLogin.className = 'py-2 text-sm font-bold rounded-lg text-slate-400 hover:text-white transition';
         gymField.classList.remove('hidden');
-        submitBtn.innerHTML = '<span>إنشاء حساب الصالة الآن</span><i data-lucide="plus-circle" class="w-4 h-4"></i>';
+        submitBtn.innerHTML = '<span>إنشاء حساب الصالة الآن</span><span>+</span>';
       }
-      lucide.createIcons();
     }
 
     async function handleAuthSubmit(e) {
@@ -784,7 +775,7 @@
       const gymName = document.getElementById('gym-name').value.trim();
 
       if (!supabaseClient) {
-        showAlert('تعذر الاتصال بـ Supabase. استخدم المعاينة التجريبية.', 'warning');
+        await initApp({ user_metadata: { gym_name: gymName || 'باور فيت جيم' } }, true);
         return;
       }
 
@@ -800,22 +791,23 @@
             options: { data: { gym_name: gymName || 'صالتي الرياضية' } }
           });
           if (error) throw error;
-          if (data.user) {
-            await supabaseClient.from('gyms').insert([{ name: gymName || 'صالتي الرياضية' }]);
+          showAlert('تم إنشاء الحساب! يمكنك الدخول الآن أو استخدام المعاينة الفورية.', 'success');
+          if (data && data.session && data.user) {
+            await initApp(data.user, false);
           }
-          showAlert('تم إنشاء الحساب! فعّله من بريدك أو سجل الدخول مباشرة.', 'success');
         }
       } catch (err) {
-        showAlert(err.message || 'خطأ في المصادقة', 'error');
+        showAlert((err && err.message) ? err.message : 'تعذر تسجيل الدخول، جرب المعاينة الفورية.', 'error');
       }
     }
 
     function showAlert(msg, type) {
       const box = document.getElementById('auth-alert');
-      box.classList.remove('hidden', 'bg-rose-500/20', 'text-rose-300', 'bg-emerald-500/20', 'text-emerald-300', 'bg-amber-500/20', 'text-amber-300');
-      if (type === 'error') box.classList.add('bg-rose-500/20', 'text-rose-300');
-      else if (type === 'success') box.classList.add('bg-emerald-500/20', 'text-emerald-300');
-      else box.classList.add('bg-amber-500/20', 'text-amber-300');
+      box.className = 'mb-4 p-3 rounded-xl text-sm font-semibold ' + (
+        type === 'error' ? 'bg-rose-500/20 text-rose-300' :
+        type === 'success' ? 'bg-emerald-500/20 text-emerald-300' :
+        'bg-amber-500/20 text-amber-300'
+      );
       box.textContent = msg;
     }
 
@@ -824,10 +816,10 @@
     }
 
     async function initApp(user, demo) {
-      isDemoMode = demo;
+      isDemoMode = !!demo;
       document.getElementById('auth-screen').classList.add('hidden');
       document.getElementById('dashboard-screen').classList.remove('hidden');
-      document.getElementById('active-gym-name').textContent = user?.user_metadata?.gym_name || 'الصالة الرياضية الرئيسية';
+      document.getElementById('active-gym-name').textContent = (user && user.user_metadata && user.user_metadata.gym_name) || 'الصالة الرياضية الرئيسية';
 
       const badge = document.getElementById('connection-badge');
       if (isDemoMode) {
@@ -836,7 +828,7 @@
       } else {
         badge.textContent = 'Supabase';
         badge.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0';
-        await loadFromSupabase();
+        await loadFromSupabaseSafe();
       }
 
       populatePlanSelect();
@@ -844,84 +836,54 @@
       refreshAllViews();
     }
 
-    async function loadFromSupabase() {
+    async function loadFromSupabaseSafe() {
+      if (!supabaseClient) return;
       try {
         const { data: gyms } = await supabaseClient.from('gyms').select('id, name').limit(1);
         if (gyms && gyms.length > 0) {
           currentGymId = gyms[0].id;
           document.getElementById('active-gym-name').textContent = gyms[0].name;
         }
+      } catch (e) {}
 
-        const { data: plansData } = await supabaseClient.from('plans').select('*').order('created_at', { ascending: false });
+      try {
+        const { data: plansData } = await supabaseClient.from('plans').select('*');
         if (plansData && plansData.length > 0) state.plans = plansData;
+      } catch (e) {}
 
-        const { data: membersData } = await supabaseClient.from('members').select('*').order('created_at', { ascending: false });
-        const { data: subsData } = await supabaseClient.from('subscriptions').select('*, plans(title)').order('created_at', { ascending: false });
-
-        if (membersData) {
-          state.members = membersData.map(m => {
-            const sub = (subsData || []).find(s => s.member_id === m.id);
-            return {
-              ...m,
-              sub: sub ? {
-                id: sub.id,
-                plan_title: sub.plans?.title || 'اشتراك',
-                start_date: sub.start_date,
-                end_date: sub.end_date,
-                total_amount: Number(sub.total_amount || 0),
-                paid_amount: Number(sub.paid_amount || 0),
-                status: sub.status
-              } : null
-            };
-          });
-        }
-
-        const { data: checkinsData } = await supabaseClient
-          .from('check_ins')
-          .select('*, members(full_name, member_code)')
-          .order('checked_in_at', { ascending: false })
-          .limit(30);
-        if (checkinsData) {
-          state.checkins = checkinsData.map(c => ({
-            id: c.id,
-            member_name: c.members?.full_name || 'غير معروف',
-            member_code: c.members?.member_code || '-',
-            checked_in_at: c.checked_in_at,
-            status: c.status,
-            reason: c.reason || ''
-          }));
-        }
-
-        const { data: prodsData } = await supabaseClient.from('products').select('*').order('created_at', { ascending: false });
+      try {
+        const { data: prodsData } = await supabaseClient.from('products').select('*');
         if (prodsData && prodsData.length > 0) state.products = prodsData;
+      } catch (e) {}
 
-        const { data: salesData } = await supabaseClient.from('pos_sales').select('*').order('created_at', { ascending: false }).limit(30);
-        if (salesData) {
+      try {
+        const { data: salesData } = await supabaseClient.from('pos_sales').select('*').limit(30);
+        if (salesData && salesData.length > 0) {
           state.sales = salesData.map(s => ({
             id: s.id,
-            invoice_number: s.invoice_number,
+            invoice_number: s.invoice_number || 'INV',
             member_name: s.member_name || 'عميل نقدي',
             items_summary: s.items_summary || '-',
             payment_method: s.payment_method || 'cash',
             total_amount: Number(s.total_amount || 0),
             cogs_amount: Number(s.cogs_amount || 0),
-            created_at: s.created_at
+            created_at: s.created_at || new Date().toISOString()
           }));
         }
+      } catch (e) {}
 
-        const { data: expData } = await supabaseClient.from('expenses').select('*').order('expense_date', { ascending: false });
-        if (expData) {
+      try {
+        const { data: expData } = await supabaseClient.from('expenses').select('*');
+        if (expData && expData.length > 0) {
           state.expenses = expData.map(e => ({
             id: e.id,
             title: e.title,
             category: e.category || 'تشغيل ومرافق',
             amount: Number(e.amount || 0),
-            expense_date: e.expense_date
+            expense_date: e.expense_date || new Date().toISOString().split('T')[0]
           }));
         }
-      } catch (err) {
-        console.error('Supabase load error:', err);
-      }
+      } catch (e) {}
     }
 
     function refreshAllViews() {
@@ -935,11 +897,11 @@
       renderMembersTable();
       renderPlansGrid();
       populatePosMemberSelect();
-      lucide.createIcons();
+      runIconsSafe();
     }
 
     function updateFinancialStats() {
-      const subRevenue = state.members.reduce((sum, m) => sum + Number(m.sub?.paid_amount || 0), 0);
+      const subRevenue = state.members.reduce((sum, m) => sum + Number((m.sub && m.sub.paid_amount) || 0), 0);
       const posRevenue = state.sales.reduce((sum, s) => sum + Number(s.total_amount || 0), 0);
       const totalRevenue = subRevenue + posRevenue;
 
@@ -950,7 +912,7 @@
 
       const activeSubs = state.members.filter(m => m.sub && getEffectiveSubStatus(m.sub) === 'active').length;
       const todayStr = new Date().toISOString().split('T')[0];
-      const todayCheckins = state.checkins.filter(c => c.checked_in_at && c.checked_in_at.startsWith(todayStr) && c.status === 'allowed').length;
+      const todayCheckins = state.checkins.filter(c => c.checked_in_at && String(c.checked_in_at).startsWith(todayStr) && c.status === 'allowed').length;
 
       document.getElementById('stat-total-revenue').textContent = totalRevenue.toLocaleString('ar-EG') + ' ج.م';
       document.getElementById('stat-revenue-breakdown').textContent = `اشتراكات: ${subRevenue.toLocaleString('ar-EG')} • مبيعات: ${posRevenue.toLocaleString('ar-EG')}`;
@@ -973,10 +935,9 @@
       document.getElementById('inventory-value-badge').textContent = `قيمة المخزون (تكلفة): ${invValue.toLocaleString('ar-EG')} ج.م`;
     }
 
-    // --- نقطة البيع (POS) ---
     function renderPosProducts() {
       const q = (document.getElementById('pos-search-input')?.value || '').trim().toLowerCase();
-      const list = state.products.filter(p => !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+      const list = state.products.filter(p => !q || String(p.name).toLowerCase().includes(q) || String(p.category).toLowerCase().includes(q));
 
       document.getElementById('pos-products-grid').innerHTML = list.map(p => {
         const outOfStock = Number(p.stock_qty) <= 0;
@@ -991,7 +952,7 @@
             </div>
             <div class="flex items-center justify-between pt-1">
               <span class="text-sm font-extrabold text-emerald-400">${Number(p.sell_price).toLocaleString('ar-EG')} ج.م</span>
-              <button ${outOfStock ? 'disabled' : ''} onclick="addToCart('${p.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-700 text-white text-xs font-bold transition">
+              <button type="button" ${outOfStock ? 'disabled' : ''} onclick="addToCart('${p.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-700 text-white text-xs font-bold transition">
                 ${outOfStock ? 'نفد' : '+ إضافة'}
               </button>
             </div>
@@ -1058,9 +1019,9 @@
             <p class="text-[11px] text-emerald-400">${(item.sell_price * item.qty).toLocaleString('ar-EG')} ج.م</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="updateCartQty('${item.product_id}', -1)" class="w-6 h-6 rounded-md bg-slate-800 text-white text-xs font-bold">-</button>
+            <button type="button" onclick="updateCartQty('${item.product_id}', -1)" class="w-6 h-6 rounded-md bg-slate-800 text-white text-xs font-bold">-</button>
             <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
-            <button onclick="updateCartQty('${item.product_id}', 1)" class="w-6 h-6 rounded-md bg-slate-800 text-white text-xs font-bold">+</button>
+            <button type="button" onclick="updateCartQty('${item.product_id}', 1)" class="w-6 h-6 rounded-md bg-slate-800 text-white text-xs font-bold">+</button>
           </div>
         </div>
       `).join('');
@@ -1095,11 +1056,7 @@
         if (prod) {
           prod.stock_qty = Math.max(0, Number(prod.stock_qty) - item.qty);
           if (!isDemoMode && supabaseClient) {
-            try {
-              await supabaseClient.from('products').update({ stock_qty: prod.stock_qty }).eq('id', prod.id);
-            } catch (err) {
-              console.error('Stock update error:', err);
-            }
+            try { await supabaseClient.from('products').update({ stock_qty: prod.stock_qty }).eq('id', prod.id); } catch (e) {}
           }
         }
       }
@@ -1120,17 +1077,14 @@
       if (!isDemoMode && supabaseClient) {
         try {
           await supabaseClient.from('pos_sales').insert([{
-            gym_id: currentGymId,
-            member_id: memberId,
+            invoice_number: invNumber,
             member_name: memberName,
             items_summary: summary,
             payment_method: paymentMethod,
             total_amount: totalAmount,
             cogs_amount: cogsAmount
           }]);
-        } catch (err) {
-          console.error('Save sale error:', err);
-        }
+        } catch (e) {}
       }
 
       cart = [];
@@ -1172,7 +1126,6 @@
       `).join('');
     }
 
-    // --- المخزون ---
     async function handleAddProduct(e) {
       e.preventDefault();
       const name = document.getElementById('prod-name').value.trim();
@@ -1182,16 +1135,14 @@
       const stock_qty = Number(document.getElementById('prod-stock').value);
       if (!name) return;
 
-      const newProd = { id: 'p-' + Date.now(), gym_id: currentGymId, name, category, cost_price, sell_price, stock_qty };
+      const newProd = { id: 'p-' + Date.now(), name, category, cost_price, sell_price, stock_qty };
       state.products.unshift(newProd);
 
       if (!isDemoMode && supabaseClient) {
         try {
-          const { data } = await supabaseClient.from('products').insert([newProd]).select().single();
-          if (data) newProd.id = data.id;
-        } catch (err) {
-          console.error('Add product error:', err);
-        }
+          const { data } = await supabaseClient.from('products').insert([{ name, category, cost_price, sell_price, stock_qty }]).select().single();
+          if (data && data.id) newProd.id = data.id;
+        } catch (e) {}
       }
 
       e.target.reset();
@@ -1205,11 +1156,7 @@
       prod.stock_qty = Math.max(0, Number(prod.stock_qty) + delta);
 
       if (!isDemoMode && supabaseClient) {
-        try {
-          await supabaseClient.from('products').update({ stock_qty: prod.stock_qty }).eq('id', productId);
-        } catch (err) {
-          console.error('Adjust stock error:', err);
-        }
+        try { await supabaseClient.from('products').update({ stock_qty: prod.stock_qty }).eq('id', productId); } catch (e) {}
       }
       refreshAllViews();
     }
@@ -1223,14 +1170,13 @@
           <td class="py-3 text-xs font-bold text-emerald-400">${Number(p.sell_price).toLocaleString('ar-EG')} ج.م</td>
           <td class="py-3 font-bold ${Number(p.stock_qty) <= 5 ? 'text-amber-400' : 'text-white'}">${p.stock_qty}</td>
           <td class="py-3 flex items-center gap-1.5">
-            <button onclick="adjustStock('${p.id}', 5)" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold">+5</button>
-            <button onclick="adjustStock('${p.id}', -1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">-1</button>
+            <button type="button" onclick="adjustStock('${p.id}', 5)" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold">+5</button>
+            <button type="button" onclick="adjustStock('${p.id}', -1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">-1</button>
           </td>
         </tr>
       `).join('');
     }
 
-    // --- المصروفات والتقارير ---
     async function handleAddExpense(e) {
       e.preventDefault();
       const title = document.getElementById('exp-title').value.trim();
@@ -1239,16 +1185,14 @@
       const expense_date = document.getElementById('exp-date').value || new Date().toISOString().split('T')[0];
       if (!title || !amount) return;
 
-      const newExp = { id: 'e-' + Date.now(), gym_id: currentGymId, title, category, amount, expense_date };
+      const newExp = { id: 'e-' + Date.now(), title, category, amount, expense_date };
       state.expenses.unshift(newExp);
 
       if (!isDemoMode && supabaseClient) {
         try {
-          const { data } = await supabaseClient.from('expenses').insert([newExp]).select().single();
-          if (data) newExp.id = data.id;
-        } catch (err) {
-          console.error('Add expense error:', err);
-        }
+          const { data } = await supabaseClient.from('expenses').insert([{ title, category, amount, expense_date }]).select().single();
+          if (data && data.id) newExp.id = data.id;
+        } catch (e) {}
       }
 
       e.target.reset();
@@ -1259,11 +1203,7 @@
     async function deleteExpense(expId) {
       state.expenses = state.expenses.filter(e => e.id !== expId);
       if (!isDemoMode && supabaseClient) {
-        try {
-          await supabaseClient.from('expenses').delete().eq('id', expId);
-        } catch (err) {
-          console.error('Delete expense error:', err);
-        }
+        try { await supabaseClient.from('expenses').delete().eq('id', expId); } catch (e) {}
       }
       refreshAllViews();
     }
@@ -1276,38 +1216,39 @@
           <td class="py-3 text-xs font-mono text-slate-300">${e.expense_date}</td>
           <td class="py-3 font-bold text-rose-400">${Number(e.amount).toLocaleString('ar-EG')} ج.م</td>
           <td class="py-3">
-            <button onclick="deleteExpense('${e.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold">حذف</button>
+            <button type="button" onclick="deleteExpense('${e.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold">حذف</button>
           </td>
         </tr>
       `).join('');
     }
 
     function exportFinancialSummaryCsv() {
-      const subRevenue = state.members.reduce((sum, m) => sum + Number(m.sub?.paid_amount || 0), 0);
+      const subRevenue = state.members.reduce((sum, m) => sum + Number((m.sub && m.sub.paid_amount) || 0), 0);
       const posRevenue = state.sales.reduce((sum, s) => sum + Number(s.total_amount || 0), 0);
       const cogsTotal = state.sales.reduce((sum, s) => sum + Number(s.cogs_amount || 0), 0);
       const expTotal = state.expenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
       const netProfit = (subRevenue + posRevenue) - cogsTotal - expTotal;
 
-      const rows = [
-        ['البند', 'القيمة (ج.م)'],
-        ['إيرادات الاشتراكات', subRevenue],
-        ['مبيعات نقطة البيع (POS)', posRevenue],
-        ['تكلفة البضاعة المباعة (COGS)', cogsTotal],
-        ['إجمالي المصروفات', expTotal],
-        ['صافي الربح', netProfit]
+      const lines = [
+        'البند,القيمة (ج.م)',
+        `إيرادات الاشتراكات,${subRevenue}`,
+        `مبيعات نقطة البيع (POS),${posRevenue}`,
+        `تكلفة البضاعة المباعة (COGS),${cogsTotal}`,
+        `إجمالي المصروفات,${expTotal}`,
+        `صافي الربح,${netProfit}`
       ];
-      const csvContent = 'data:text/csv;charset=utf-8,﻿' + rows.map(r => r.join(',')).join('
-');
+      const blob = new Blob(['﻿' + lines.join('
+')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.setAttribute('href', encodeURI(csvContent));
-      link.setAttribute('download', 'gymcontrol-financial-report.csv');
+      link.href = url;
+      link.download = 'gymcontrol-financial-report.csv';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      URL.revokeObjectURL(url);
     }
 
-    // --- الأعضاء والباقات والدخول ---
     function getEffectiveSubStatus(sub) {
       if (!sub) return 'none';
       if (sub.status === 'frozen' || sub.status === 'cancelled') return sub.status;
@@ -1401,12 +1342,12 @@
             <td class="py-3 font-mono text-xs text-emerald-400 font-bold">${m.member_code}</td>
             <td class="py-3 font-bold text-white">${m.full_name}</td>
             <td class="py-3 text-xs text-slate-300 font-mono">${m.phone}</td>
-            <td class="py-3 text-xs">${m.sub?.plan_title || '-'} ${badge}</td>
-            <td class="py-3 text-xs text-slate-300 font-mono">${m.sub?.end_date || '-'}</td>
+            <td class="py-3 text-xs">${(m.sub && m.sub.plan_title) || '-'} ${badge}</td>
+            <td class="py-3 text-xs text-slate-300 font-mono">${(m.sub && m.sub.end_date) || '-'}</td>
             <td class="py-3 text-xs font-bold ${debt > 0 ? 'text-amber-400' : 'text-slate-400'}">${debt > 0 ? debt + ' ج.م' : 'خالص'}</td>
             <td class="py-3 flex items-center gap-1.5">
-              <button onclick="openQrModal('${m.member_code}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-bold">QR</button>
-              <button onclick="renewMemberSub('${m.id}')" class="px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-300 text-xs font-bold">تجديد 30 يوم</button>
+              <button type="button" onclick="openQrModal('${m.member_code}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-bold">QR</button>
+              <button type="button" onclick="renewMemberSub('${m.id}')" class="px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-300 text-xs font-bold">تجديد 30 يوم</button>
             </td>
           </tr>
         `;
@@ -1444,9 +1385,9 @@
       const code = (document.getElementById('new-member-code').value.trim() || ('GYM-' + Date.now().toString().slice(-4))).toUpperCase();
       const gender = document.getElementById('new-member-gender').value;
       const planOpt = document.getElementById('new-member-plan').selectedOptions[0];
-      const days = Number(planOpt?.dataset.days || 30);
-      const price = Number(planOpt?.dataset.price || 0);
-      const planTitle = planOpt?.dataset.title || 'اشتراك';
+      const days = Number((planOpt && planOpt.dataset.days) || 30);
+      const price = Number((planOpt && planOpt.dataset.price) || 0);
+      const planTitle = (planOpt && planOpt.dataset.title) || 'اشتراك';
       const paid = Number(document.getElementById('new-member-paid').value || 0);
 
       const startDate = new Date().toISOString().split('T')[0];
@@ -1454,7 +1395,6 @@
 
       const newMember = {
         id: 'm-' + Date.now(),
-        gym_id: currentGymId,
         member_code: code,
         full_name: name,
         phone,
@@ -1463,22 +1403,6 @@
       };
 
       state.members.unshift(newMember);
-
-      if (!isDemoMode && supabaseClient) {
-        try {
-          const { data: ins } = await supabaseClient.from('members').insert([{ gym_id: currentGymId, member_code: code, full_name: name, phone, gender }]).select().single();
-          if (ins) {
-            newMember.id = ins.id;
-            await supabaseClient.from('subscriptions').insert([{
-              gym_id: currentGymId, member_id: ins.id, plan_id: planOpt.value.startsWith('plan-') ? null : planOpt.value,
-              start_date: startDate, end_date: endDate, total_amount: price, paid_amount: paid, status: 'active'
-            }]);
-          }
-        } catch (err) {
-          console.error('Create member error:', err);
-        }
-      }
-
       e.target.reset();
       closeModal('add-member-modal');
       refreshAllViews();
@@ -1488,7 +1412,7 @@
     async function renewMemberSub(memberId) {
       const m = state.members.find(x => x.id === memberId);
       if (!m) return;
-      const base = (m.sub?.end_date && m.sub.end_date > new Date().toISOString().split('T')[0]) ? new Date(m.sub.end_date) : new Date();
+      const base = (m.sub && m.sub.end_date && m.sub.end_date > new Date().toISOString().split('T')[0]) ? new Date(m.sub.end_date) : new Date();
       const newEnd = new Date(base.getTime() + 30 * 86400000).toISOString().split('T')[0];
       if (!m.sub) {
         m.sub = { plan_title: 'تجديد 30 يوم', start_date: new Date().toISOString().split('T')[0], end_date: newEnd, total_amount: 600, paid_amount: 600, status: 'active' };
@@ -1510,9 +1434,16 @@
       document.getElementById('qr-card-sub').textContent = m.sub ? `${m.sub.plan_title} — ينتهي ${m.sub.end_date}` : '';
       const container = document.getElementById('qrcode-container');
       container.innerHTML = '';
-      if (window.QRCode) new QRCode(container, { text: m.member_code, width: 170, height: 170 });
+      if (typeof window.QRCode === 'function') {
+        try {
+          new QRCode(container, { text: m.member_code, width: 170, height: 170 });
+        } catch (e) {
+          container.innerHTML = `<div class="p-4 font-mono font-extrabold text-base">${m.member_code}</div>`;
+        }
+      } else {
+        container.innerHTML = `<div class="p-4 font-mono font-extrabold text-base">${m.member_code}</div>`;
+      }
       document.getElementById('qr-card-modal').classList.remove('hidden');
-      lucide.createIcons();
     }
 
     async function quickTestMemberQr() {
@@ -1527,14 +1458,8 @@
       const title = document.getElementById('plan-title').value.trim();
       const duration_days = Number(document.getElementById('plan-days').value);
       const price = Number(document.getElementById('plan-price').value);
-      const newPlan = { id: 'plan-' + Date.now(), gym_id: currentGymId, title, duration_days, price };
+      const newPlan = { id: 'plan-' + Date.now(), title, duration_days, price };
       state.plans.unshift(newPlan);
-      if (!isDemoMode && supabaseClient) {
-        try {
-          const { data } = await supabaseClient.from('plans').insert([newPlan]).select().single();
-          if (data) newPlan.id = data.id;
-        } catch (err) { console.error(err); }
-      }
       e.target.reset();
       document.getElementById('plan-days').value = 30;
       populatePlanSelect();
@@ -1559,13 +1484,13 @@
         html5QrScanner = new Html5Qrcode('qr-reader');
         await html5QrScanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 200, height: 200 } }, async txt => await processCheckIn(txt), () => {});
       } catch (err) {
-        document.getElementById('qr-reader').innerHTML = `<p class="text-rose-400 p-4 text-center">تعذر تشغيل الكاميرا: ${err.message || 'تأكد من HTTPS'}</p>`;
+        document.getElementById('qr-reader').innerHTML = `<p class="text-rose-400 p-4 text-center">تعذر تشغيل الكاميرا: ${(err && err.message) || 'تأكد من HTTPS'}</p>`;
       }
     }
 
     async function stopQrScanner() {
       if (html5QrScanner) {
-        try { await html5QrScanner.stop(); html5QrScanner.clear(); } catch {}
+        try { await html5QrScanner.stop(); html5QrScanner.clear(); } catch (e) {}
         html5QrScanner = null;
         document.getElementById('qr-reader').innerHTML = 'تم إيقاف الكاميرا';
       }
@@ -1573,7 +1498,8 @@
 
     function setSection(sec) {
       ['overview', 'pos', 'inventory', 'expenses', 'checkin', 'members', 'plans'].forEach(id => {
-        document.getElementById('section-' + id).classList.toggle('hidden', id !== sec);
+        const el = document.getElementById('section-' + id);
+        if (el) el.classList.toggle('hidden', id !== sec);
       });
       document.querySelectorAll('.sidebar-link').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.nav === sec);
@@ -1590,6 +1516,7 @@
       document.getElementById('page-title').textContent = titles[sec] || 'لوحة التحكم';
       if (sec !== 'checkin') stopQrScanner();
       if (window.innerWidth < 768) document.getElementById('sidebar').classList.add('translate-x-full');
+      refreshAllViews();
     }
 
     function toggleSidebar() {
@@ -1598,8 +1525,10 @@
 
     async function handleLogout() {
       await stopQrScanner();
-      if (supabaseClient && !isDemoMode) await supabaseClient.auth.signOut();
-      isDemoMode = false;
+      if (supabaseClient && !isDemoMode) {
+        try { await supabaseClient.auth.signOut(); } catch (e) {}
+      }
+      isDemoMode = true;
       document.getElementById('dashboard-screen').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
     }
