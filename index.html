@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GymControl Pro | السباق الثالث - نقطة البيع والمخزون والمصروفات والأرباح</title>
+  <title>GymControl Pro | السباق الرابع - إدارة الصالة والمالية والورديات</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -48,7 +48,7 @@
           🏋️
         </div>
         <h1 class="text-2xl font-extrabold tracking-tight text-white">GymControl <span class="text-emerald-400">Pro</span></h1>
-        <p class="text-slate-400 text-sm mt-1">السباق الثالث: نقطة البيع، المخزون، المصروفات والأرباح</p>
+        <p class="text-slate-400 text-sm mt-1">السباق الرابع: إقفال الوردية، تنبيهات النواقص، التقارير ونقطة البيع</p>
       </div>
 
       <div class="grid grid-cols-2 bg-slate-900/90 p-1 rounded-xl mb-6 border border-slate-800">
@@ -133,6 +133,9 @@
           <button type="button" onclick="setSection('members')" data-nav="members" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
             <span>👥 الأعضاء والاشتراكات</span>
           </button>
+                    <button type="button" onclick="setSection('staff')" data-nav="staff" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
+            <span>🏋️‍♂️ الموظفون والرواتب والسلف</span>
+          </button>
           <button type="button" onclick="setSection('plans')" data-nav="plans" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-slate-900 transition text-right">
             <span>💳 الباقات</span>
           </button>
@@ -210,6 +213,24 @@
 
         <!-- 1. نظرة عامة والأرباح -->
         <section id="section-overview" class="space-y-6">
+
+        <!-- شريط السباق الرابع: حالة الوردية وتنبيهات النواقص -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-emerald-500/20">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">السباق الرابع نشط</span>
+            <span id="shift-status-text" class="text-xs font-bold text-slate-200">الوردية الحالية: مفتوحة (رصيد افتتاحي: 1,000 ج.م)</span>
+            <span id="low-stock-alert-pill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">نواقص المخزون: 0</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openShiftCloseModal()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-xs font-extrabold border border-amber-500/30 transition">
+              🔒 إقفال الوردية وتسوية الكاش
+            </button>
+            <button type="button" onclick="saveStateToLocal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-bold border border-slate-700 transition">
+              💾 حفظ محلي
+            </button>
+          </div>
+        </div>
+
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div class="glass-card rounded-2xl p-6 space-y-4">
               <h3 class="font-bold text-white flex items-center gap-2">
@@ -540,6 +561,143 @@
           </div>
         </section>
 
+        
+        <!-- 8. المدربون والموظفون والرواتب والسلف والحسابات -->
+        <section id="section-staff" class="hidden space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-card rounded-2xl p-4">
+              <span class="text-xs text-slate-400">إجمالي الرواتب الأساسية والعمولات</span>
+              <h4 id="staff-total-salaries" class="text-xl font-extrabold text-white mt-1">0 ج.م</h4>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+              <span class="text-xs text-slate-400">إجمالي السلف القائمة</span>
+              <h4 id="staff-total-advances" class="text-xl font-extrabold text-amber-400 mt-1">0 ج.م</h4>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+              <span class="text-xs text-slate-400">صافي الرواتب المستحقة</span>
+              <h4 id="staff-net-payroll" class="text-xl font-extrabold text-emerald-400 mt-1">0 ج.م</h4>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+              <span class="text-xs text-slate-400">دفعات ومستحقات الأعضاء المتبقية</span>
+              <h4 id="staff-member-dues" class="text-xl font-extrabold text-blue-400 mt-1">0 ج.م</h4>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- إضافة موظف / مدرب -->
+            <div class="glass-card rounded-2xl p-6">
+              <h3 class="font-bold text-white mb-4">إضافة مدرب أو موظف</h3>
+              <form onsubmit="handleAddStaff(event)" class="space-y-3">
+                <div>
+                  <label class="block text-xs text-slate-300 mb-1">الاسم *</label>
+                  <input type="text" id="staff-name" required placeholder="مثال: كابتن كريم حسن" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs text-slate-300 mb-1">الدور / الوظيفة</label>
+                    <select id="staff-role" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                      <option value="مدرب شخصي (PT)">مدرب شخصي (PT)</option>
+                      <option value="مدرب صالة">مدرب صالة</option>
+                      <option value="استقبال وحسابات">استقبال وحسابات</option>
+                      <option value="إدارة وتشغيل">إدارة وتشغيل</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs text-slate-300 mb-1">الراتب الشهري (ج.م) *</label>
+                    <input type="number" id="staff-salary" required min="0" step="50" placeholder="4500" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                  </div>
+                </div>
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-sm transition">إضافة للطاقم</button>
+              </form>
+            </div>
+
+            <!-- تسجيل سلفة أو صرف راتب -->
+            <div class="glass-card rounded-2xl p-6">
+              <h3 class="font-bold text-white mb-4">تسجيل سلفة أو صرف دفعة راتب</h3>
+              <form onsubmit="handleStaffTransaction(event)" class="space-y-3">
+                <div>
+                  <label class="block text-xs text-slate-300 mb-1">اختر الموظف / المدرب</label>
+                  <select id="tx-staff-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white"></select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs text-slate-300 mb-1">نوع الحركة</label>
+                    <select id="tx-staff-type" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                      <option value="advance">سلفة نقدية (تخصم من الراتب)</option>
+                      <option value="salary_payout">صرف راتب / دفعة</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs text-slate-300 mb-1">المبلغ (ج.م) *</label>
+                    <input type="number" id="tx-staff-amount" required min="1" step="1" placeholder="1000" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-300 mb-1">ملاحظات</label>
+                  <input type="text" id="tx-staff-note" placeholder="مثال: سلفة منتصف الشهر" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                </div>
+                <button type="submit" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-2.5 rounded-xl text-sm transition">تنفيذ الحركة المالية</button>
+              </form>
+            </div>
+
+            <!-- تحصيل دفعة من اشتراك عضو -->
+            <div class="glass-card rounded-2xl p-6">
+              <h3 class="font-bold text-white mb-4">تحصيل دفعة اشتراك (أقساط / متبقي)</h3>
+              <form onsubmit="handleCollectMemberPayment(event)" class="space-y-3">
+                <div>
+                  <label class="block text-xs text-slate-300 mb-1">اختر المشترك</label>
+                  <select id="pay-member-select" onchange="syncMemberDueHint()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white"></select>
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-300 mb-1">قيمة الدفعة المحصلة (ج.م) *</label>
+                  <input type="number" id="pay-member-amount" required min="1" step="1" placeholder="300" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                  <p id="pay-member-due-hint" class="text-[11px] text-amber-400 mt-1">المتبقي الحالي: 0 ج.م</p>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl text-sm transition">تحصيل الدفعة وتحديث الحساب</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- جدول الطاقم والرواتب والسلف -->
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="font-bold text-white mb-4">كشف المدربين والموظفين والرواتب والسلف</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-800 text-xs text-slate-400">
+                    <th class="pb-3">الاسم</th>
+                    <th class="pb-3">الوظيفة</th>
+                    <th class="pb-3">الراتب الشهري</th>
+                    <th class="pb-3">السلف</th>
+                    <th class="pb-3">المصروف</th>
+                    <th class="pb-3">الصافي المتبقي</th>
+                  </tr>
+                </thead>
+                <tbody id="staff-tbody" class="divide-y divide-slate-800/60 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- سجل حركات الرواتب والسلف والدفعات -->
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="font-bold text-white mb-4">دفتر حركات الرواتب والسلف والدفعات</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-800 text-xs text-slate-400">
+                    <th class="pb-3">النوع</th>
+                    <th class="pb-3">الطرف</th>
+                    <th class="pb-3">المبلغ</th>
+                    <th class="pb-3">البيان</th>
+                    <th class="pb-3">التاريخ</th>
+                  </tr>
+                </thead>
+                <tbody id="ledger-tbody" class="divide-y divide-slate-800/60 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
         <!-- 7. الباقات -->
         <section id="section-plans" class="hidden space-y-6">
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -645,6 +803,44 @@
     </div>
   </div>
 
+
+  <!-- نافذة إقفال الوردية وتسوية الكاش (السباق الرابع) -->
+  <div id="shift-close-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-bold text-white text-base">🔒 إقفال الوردية وتسوية الصندوق</h3>
+        <button type="button" onclick="closeModal('shift-close-modal')" class="text-slate-400 hover:text-white font-bold">✕</button>
+      </div>
+      <div class="space-y-2.5 text-sm bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+        <div class="flex justify-between">
+          <span class="text-slate-400">الرصيد الافتتاحي:</span>
+          <span id="shift-opening-cash" class="font-bold text-white">1,000 ج.م</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">مبيعات POS النقدية:</span>
+          <span id="shift-pos-cash" class="font-bold text-emerald-400">0 ج.م</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">إيرادات الاشتراكات المسجلة:</span>
+          <span id="shift-subs-cash" class="font-bold text-blue-400">0 ج.م</span>
+        </div>
+        <div class="flex justify-between border-t border-slate-800 pt-2">
+          <span class="text-slate-200 font-bold">النقدية المتوقعة بالدرج:</span>
+          <span id="shift-expected-cash" class="font-extrabold text-emerald-300">0 ج.م</span>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-300 mb-1">النقدية الفعلية المعدودة بالدرج (ج.م)</label>
+        <input type="number" id="shift-counted-cash" oninput="calcShiftVariance()" min="0" step="0.5" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+        <p id="shift-variance-msg" class="text-xs font-bold mt-2 text-slate-400">الفارق: 0 ج.م</p>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal('shift-close-modal')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">إلغاء</button>
+        <button type="button" onclick="confirmCloseShift()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">تأكيد إقفال الوردية</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const SUPABASE_URL = 'https://cntrfwndalaelijwmpkz.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNudHJmbndkYWxhZWxpandtcGt6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NDU1ODIsImV4cCI6MjExMjUyMTU4Mn0.MyX8bn4lrM8hIBX-2bEsdwzSjrIOFN0raLXr2ByUAA4';
@@ -741,6 +937,225 @@
     document.getElementById('exp-date').value = new Date().toISOString().split('T')[0];
     initSupabaseSafe();
     runIconsSafe();
+
+
+    let shiftOpeningCash = 1000;
+    let shiftClosedAt = null;
+
+    function updateSprint4Indicators() {
+      const lowStockCount = state.products.filter(p => Number(p.stock_qty) <= 5).length;
+      const pill = document.getElementById('low-stock-alert-pill');
+      if (pill) {
+        pill.textContent = `نواقص المخزون: ${lowStockCount}`;
+        pill.className = lowStockCount > 0
+          ? 'px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30'
+          : 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+      }
+      const st = document.getElementById('shift-status-text');
+      if (st) {
+        st.textContent = shiftClosedAt
+          ? `الوردية مقفلة منذ ${shiftClosedAt}`
+          : `الوردية الحالية: مفتوحة (رصيد افتتاحي: ${shiftOpeningCash.toLocaleString('ar-EG')} ج.م)`;
+      }
+    }
+
+    function openShiftCloseModal() {
+      const posCash = state.sales
+        .filter(s => s.payment_method === 'cash')
+        .reduce((sum, s) => sum + Number(s.total_amount || 0), 0);
+      const subsCash = state.members
+        .reduce((sum, m) => sum + Number((m.sub && m.sub.paid_amount) || 0), 0);
+      const expected = shiftOpeningCash + posCash + subsCash;
+
+      document.getElementById('shift-opening-cash').textContent = shiftOpeningCash.toLocaleString('ar-EG') + ' ج.م';
+      document.getElementById('shift-pos-cash').textContent = posCash.toLocaleString('ar-EG') + ' ج.م';
+      document.getElementById('shift-subs-cash').textContent = subsCash.toLocaleString('ar-EG') + ' ج.م';
+      document.getElementById('shift-expected-cash').textContent = expected.toLocaleString('ar-EG') + ' ج.م';
+      document.getElementById('shift-counted-cash').value = expected;
+      calcShiftVariance();
+      document.getElementById('shift-close-modal').classList.remove('hidden');
+    }
+
+    function calcShiftVariance() {
+      const posCash = state.sales
+        .filter(s => s.payment_method === 'cash')
+        .reduce((sum, s) => sum + Number(s.total_amount || 0), 0);
+      const subsCash = state.members
+        .reduce((sum, m) => sum + Number((m.sub && m.sub.paid_amount) || 0), 0);
+      const expected = shiftOpeningCash + posCash + subsCash;
+      const counted = Number(document.getElementById('shift-counted-cash').value || 0);
+      const diff = counted - expected;
+      const el = document.getElementById('shift-variance-msg');
+      if (diff === 0) {
+        el.className = 'text-xs font-bold mt-2 text-emerald-400';
+        el.textContent = 'الفارق: 0 ج.م (مطابق تماماً)';
+      } else if (diff > 0) {
+        el.className = 'text-xs font-bold mt-2 text-amber-300';
+        el.textContent = `الفارق: +${diff.toLocaleString('ar-EG')} ج.م (زيادة نقدية)`;
+      } else {
+        el.className = 'text-xs font-bold mt-2 text-rose-400';
+        el.textContent = `الفارق: ${diff.toLocaleString('ar-EG')} ج.م (عجز نقدي)`;
+      }
+    }
+
+    function confirmCloseShift() {
+      shiftClosedAt = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      closeModal('shift-close-modal');
+      updateSprint4Indicators();
+    }
+
+    function saveStateToLocal() {
+      try {
+        localStorage.setItem('gymcontrol_sprint4_state', JSON.stringify(state));
+        const st = document.getElementById('shift-status-text');
+        if (st) st.textContent = 'تم حفظ البيانات محلياً في المتصفح بنجاح ✓';
+      } catch (e) {}
+    }
+
+    (function loadLocalSprint4() {
+      try {
+        const raw = localStorage.getItem('gymcontrol_sprint4_state');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.products)) state = parsed;
+        }
+      } catch (e) {}
+    })();
+
+
+    if (!state.staff) {
+      state.staff = [
+        { id: 'st-1', name: 'كابتن كريم حسن', role: 'مدرب شخصي (PT)', base_salary: 5000, advances: 1000, paid_out: 0 },
+        { id: 'st-2', name: 'منى عادل', role: 'استقبال وحسابات', base_salary: 3800, advances: 500, paid_out: 0 }
+      ];
+    }
+    if (!state.ledger) {
+      state.ledger = [
+        { id: 'lg-1', kind: 'سلفة موظف', party: 'كابتن كريم حسن', amount: 1000, note: 'سلفة منتصف الشهر', date: new Date().toISOString().split('T')[0] },
+        { id: 'lg-2', kind: 'سلفة موظف', party: 'منى عادل', amount: 500, note: 'سلفة طارئة', date: new Date().toISOString().split('T')[0] }
+      ];
+    }
+
+    function populateStaffSelects() {
+      const stSel = document.getElementById('tx-staff-select');
+      if (stSel) {
+        const cur = stSel.value;
+        stSel.innerHTML = (state.staff || []).map(s => `<option value="${s.id}">${s.name} — ${s.role}</option>`).join('');
+        if (cur) stSel.value = cur;
+      }
+      const mSel = document.getElementById('pay-member-select');
+      if (mSel) {
+        const curM = mSel.value;
+        mSel.innerHTML = state.members.map(m => {
+          const due = m.sub ? Math.max(0, Number(m.sub.total_amount || 0) - Number(m.sub.paid_amount || 0)) : 0;
+          return `<option value="${m.id}">${m.full_name} (متبقي: ${due} ج.م)</option>`;
+        }).join('');
+        if (curM) mSel.value = curM;
+        syncMemberDueHint();
+      }
+    }
+
+    function syncMemberDueHint() {
+      const mId = document.getElementById('pay-member-select')?.value;
+      const m = state.members.find(x => x.id === mId);
+      const due = (m && m.sub) ? Math.max(0, Number(m.sub.total_amount || 0) - Number(m.sub.paid_amount || 0)) : 0;
+      const hint = document.getElementById('pay-member-due-hint');
+      if (hint) hint.textContent = `المتبقي الحالي: ${due.toLocaleString('ar-EG')} ج.م`;
+      const inp = document.getElementById('pay-member-amount');
+      if (inp && due > 0) inp.value = due;
+    }
+
+    function handleAddStaff(e) {
+      e.preventDefault();
+      const name = document.getElementById('staff-name').value.trim();
+      const role = document.getElementById('staff-role').value;
+      const base_salary = Number(document.getElementById('staff-salary').value || 0);
+      if (!name) return;
+      state.staff.unshift({ id: 'st-' + Date.now(), name, role, base_salary, advances: 0, paid_out: 0 });
+      e.target.reset();
+      refreshAllViews();
+    }
+
+    function handleStaffTransaction(e) {
+      e.preventDefault();
+      const staffId = document.getElementById('tx-staff-select').value;
+      const type = document.getElementById('tx-staff-type').value;
+      const amount = Number(document.getElementById('tx-staff-amount').value || 0);
+      const note = document.getElementById('tx-staff-note').value.trim() || (type === 'advance' ? 'سلفة نقدية' : 'صرف راتب');
+      const person = state.staff.find(s => s.id === staffId);
+      if (!person || amount <= 0) return;
+
+      if (type === 'advance') {
+        person.advances = Number(person.advances || 0) + amount;
+        state.ledger.unshift({ id: 'lg-' + Date.now(), kind: 'سلفة موظف', party: person.name, amount, note, date: new Date().toISOString().split('T')[0] });
+        state.expenses.unshift({ id: 'e-' + Date.now(), title: `سلفة: ${person.name} (${note})`, category: 'رواتب ومدربين', amount, expense_date: new Date().toISOString().split('T')[0] });
+      } else {
+        person.paid_out = Number(person.paid_out || 0) + amount;
+        state.ledger.unshift({ id: 'lg-' + Date.now(), kind: 'صرف راتب', party: person.name, amount, note, date: new Date().toISOString().split('T')[0] });
+        state.expenses.unshift({ id: 'e-' + Date.now(), title: `راتب: ${person.name} (${note})`, category: 'رواتب ومدربين', amount, expense_date: new Date().toISOString().split('T')[0] });
+      }
+      e.target.reset();
+      refreshAllViews();
+    }
+
+    function handleCollectMemberPayment(e) {
+      e.preventDefault();
+      const mId = document.getElementById('pay-member-select').value;
+      const amount = Number(document.getElementById('pay-member-amount').value || 0);
+      const m = state.members.find(x => x.id === mId);
+      if (!m || !m.sub || amount <= 0) return;
+      m.sub.paid_amount = Number(m.sub.paid_amount || 0) + amount;
+      state.ledger.unshift({ id: 'lg-' + Date.now(), kind: 'دفعة اشتراك', party: m.full_name, amount, note: `تحصيل دفعة على ${m.sub.plan_title}`, date: new Date().toISOString().split('T')[0] });
+      refreshAllViews();
+    }
+
+    function renderStaffAndLedger() {
+      populateStaffSelects();
+      const totalSal = (state.staff || []).reduce((sum, s) => sum + Number(s.base_salary || 0), 0);
+      const totalAdv = (state.staff || []).reduce((sum, s) => sum + Number(s.advances || 0), 0);
+      const totalPaid = (state.staff || []).reduce((sum, s) => sum + Number(s.paid_out || 0), 0);
+      const netPay = Math.max(0, totalSal - totalAdv - totalPaid);
+      const memberDues = state.members.reduce((sum, m) => sum + (m.sub ? Math.max(0, Number(m.sub.total_amount || 0) - Number(m.sub.paid_amount || 0)) : 0), 0);
+
+      const elSal = document.getElementById('staff-total-salaries');
+      if (elSal) elSal.textContent = totalSal.toLocaleString('ar-EG') + ' ج.م';
+      const elAdv = document.getElementById('staff-total-advances');
+      if (elAdv) elAdv.textContent = totalAdv.toLocaleString('ar-EG') + ' ج.م';
+      const elNet = document.getElementById('staff-net-payroll');
+      if (elNet) elNet.textContent = netPay.toLocaleString('ar-EG') + ' ج.م';
+      const elDue = document.getElementById('staff-member-dues');
+      if (elDue) elDue.textContent = memberDues.toLocaleString('ar-EG') + ' ج.م';
+
+      const tbody = document.getElementById('staff-tbody');
+      if (tbody) {
+        tbody.innerHTML = (state.staff || []).map(s => {
+          const rem = Math.max(0, Number(s.base_salary || 0) - Number(s.advances || 0) - Number(s.paid_out || 0));
+          return `
+            <tr class="hover:bg-slate-900/40">
+              <td class="py-3 font-bold text-white">${s.name}</td>
+              <td class="py-3 text-xs text-slate-400">${s.role}</td>
+              <td class="py-3 font-bold text-slate-200">${Number(s.base_salary || 0).toLocaleString('ar-EG')} ج.م</td>
+              <td class="py-3 font-bold text-amber-400">${Number(s.advances || 0).toLocaleString('ar-EG')} ج.م</td>
+              <td class="py-3 font-bold text-rose-400">${Number(s.paid_out || 0).toLocaleString('ar-EG')} ج.م</td>
+              <td class="py-3 font-extrabold text-emerald-400">${rem.toLocaleString('ar-EG')} ج.م</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const ltbody = document.getElementById('ledger-tbody');
+      if (ltbody) {
+        ltbody.innerHTML = (state.ledger || []).map(l => `
+          <tr class="hover:bg-slate-900/40">
+            <td class="py-3 text-xs font-bold text-emerald-300">${l.kind}</td>
+            <td class="py-3 font-bold text-white text-xs">${l.party}</td>
+            <td class="py-3 font-bold text-white">${Number(l.amount || 0).toLocaleString('ar-EG')} ج.م</td>
+            <td class="py-3 text-xs text-slate-400">${l.note}</td>
+            <td class="py-3 text-xs font-mono text-slate-400">${l.date}</td>
+          </tr>
+        `).join('');
+      }
+    }
 
     function resetDemoData() {
       state = createInitialState();
@@ -897,6 +1312,8 @@
       renderMembersTable();
       renderPlansGrid();
       populatePosMemberSelect();
+      renderStaffAndLedger();
+      updateSprint4Indicators();
       runIconsSafe();
     }
 
@@ -1496,7 +1913,7 @@
     }
 
     function setSection(sec) {
-      ['overview', 'pos', 'inventory', 'expenses', 'checkin', 'members', 'plans'].forEach(id => {
+      ['overview', 'pos', 'inventory', 'expenses', 'checkin', 'members', 'staff', 'plans'].forEach(id => {
         const el = document.getElementById('section-' + id);
         if (el) el.classList.toggle('hidden', id !== sec);
       });
@@ -1510,6 +1927,7 @@
         expenses: 'المصروفات والتقارير',
         checkin: 'فحص الدخول و QR',
         members: 'الأعضاء والاشتراكات',
+        staff: 'المدربون والموظفون والرواتب والسلف',
         plans: 'الباقات'
       };
       document.getElementById('page-title').textContent = titles[sec] || 'لوحة التحكم';
